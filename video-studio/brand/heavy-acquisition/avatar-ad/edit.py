@@ -15,7 +15,7 @@ PH = 1000  # proof panel height (top). Avatar crop sits below it.
 # (text spoken, card shown while this phrase plays or None = full avatar)
 SCRIPT = {
  'c1': [("If you own excavators, stop scrolling.", None),
-        ("Buyers are on Google right now, searching for machines like yours.", 'siteA'),
+        ("Buyers are on Google right now, searching for machines like yours.", 'search'),
         ("Let me show you the proof.", None)],
  'c2': [("This is a real machinery website.", 'siteA'),
         ("Real machines. Real inspection reports.", 'siteB'),
@@ -153,7 +153,46 @@ json.dump({'total': TOTAL, 'cards': merged, 'caps': caps}, open('build/timeline.
 
 # ---------- render card media ----------
 SRC = f'{PE}/src'
+def search_panel(name, d_):
+    """Animated search: query typed into a search bar, then suggestions drop in."""
+    FR = '/usr/share/fonts/opentype/inter/Inter-Regular.otf'; FM = '/usr/share/fonts/opentype/inter/Inter-Medium.otf'
+    q = 'excavator for sale near me'
+    sugg = ['excavator for sale near me', 'used excavator for sale', 'excavation company near me', 'mini excavator rental near me']
+    bg = Image.open(panel_bg(name, 'Buyers are searching.', {'searching'})).convert('RGBA')
+    fq, fs = font(FR, 52), font(FR, 44)
+    bx0, by0, bx1, by1 = 40, 230, 1040, 360
+    n = int(d_ * 30); t_type = min(2.2, d_ * 0.45)
+    proc = subprocess.Popen(['ffmpeg', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{PH}', '-r', '30', '-i', '-',
+                             '-c:v', 'libx264', '-crf', '18', '-preset', 'fast', '-pix_fmt', 'yuv420p', f'build/v_{name}.mp4'],
+                            stdin=subprocess.PIPE, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    for i in range(n):
+        t = i / 30; im = bg.copy(); d = ImageDraw.Draw(im)
+        k = min(len(q), int(len(q) * t / t_type)); typed = q[:k]
+        open_ = t > t_type + 0.15
+        bottom = by1 + (len(sugg) * 110 + 30 if open_ else 0)
+        d.rounded_rectangle([bx0, by0, bx1, bottom], radius=55 if not open_ else 40, fill=(255, 255, 255))
+        cx, cy = bx0 + 62, (by0 + by1) // 2            # magnifier icon
+        d.ellipse([cx - 20, cy - 24, cx + 12, cy + 8], outline=(110, 110, 110), width=5)
+        d.line([cx + 8, cy + 4, cx + 24, cy + 20], fill=(110, 110, 110), width=6)
+        tx = bx0 + 110; d.text((tx, cy - 28), typed, font=fq, fill=(32, 33, 36))
+        if (i // 15) % 2 == 0 and not open_:
+            cw = d.textlength(typed, font=fq); d.line([tx + cw + 4, cy - 26, tx + cw + 4, cy + 26], fill=(32, 33, 36), width=3)
+        if open_:
+            d.line([bx0 + 30, by1, bx1 - 30, by1], fill=(225, 225, 225), width=2)
+            shown = min(len(sugg), int((t - t_type - 0.15) / 0.12) + 1)
+            for j in range(shown):
+                y = by1 + 26 + j * 110; sx = bx0 + 62
+                d.ellipse([sx - 16, y + 14, sx + 10, y + 40], outline=(150, 150, 150), width=4)
+                d.line([sx + 6, y + 36, sx + 18, y + 48], fill=(150, 150, 150), width=4)
+                base, rest = (q, sugg[j][len(q):]) if sugg[j].startswith(q) else ('', sugg[j])
+                d.text((tx, y + 6), base, font=fs, fill=(32, 33, 36))
+                d.text((tx + d.textlength(base, font=fs), y + 6), rest, font=font(FM, 44), fill=(32, 33, 36))
+        proc.stdin.write(im.convert('RGB').tobytes())
+    proc.stdin.close(); proc.wait()
+    return f'build/v_{name}.mp4'
+
 def make(k, d_):
+    if k == 'search': return search_panel(k, d_)
     if k == 'siteA': return media_panel(k, 'Real website. Live.', {'real', 'live.'}, f'{SRC}/siteA.mp4', 6.0, '864:714:288:138', d_)
     if k == 'siteB': return media_panel(k, 'Real inspection reports.', {'real'}, f'{SRC}/siteB.mp4', 7.0, '720:565:360:192', d_)
     if k == 'sc': return media_panel(k, 'Found on Google.', {'google.'}, f'{SRC}/sc.mp4', 0.4, '1371:509:329:66', d_)
@@ -207,7 +246,7 @@ for i, (a, b, txt) in enumerate(caps):
     p = caption_png(i, txt); inp += ['-loop', '1', '-i', p]
     inside = any(ca <= (a + b) / 2 <= cb for ca, cb, _ in cardfiles)
     y = PH - 120 if inside else 1300
-    fl.append(f'[{last}][{idx}:v]overlay=0:{y}:enable=\'between(t,{a:.2f},{b:.2f})\'[c{i}]'); last = f'c{i}'; idx += 1
+    fl.append(f'[{last}][{idx}:v]overlay=0:{y}:enable=\'between(t,{a:.3f},{b-0.034:.3f})\'[c{i}]'); last = f'c{i}'; idx += 1
 fl.append(f'[{last}]format=yuv420p[vout]')
 fl.append('[0:a]highpass=f=60,acompressor=threshold=-20dB:ratio=3,loudnorm=I=-14:TP=-1.5:LRA=7[aout]')
 open('build/graph.txt', 'w').write(';\n'.join(fl))
