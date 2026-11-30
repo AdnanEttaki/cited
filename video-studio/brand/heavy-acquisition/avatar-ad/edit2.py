@@ -31,9 +31,9 @@ SCRIPT = {
         ("Ten booked calls in ninety days, or you don't pay.", 'offer'),
         ("Click the button, pick a time, let's go!", 'cta')],
 }
-NUM = {'seven hundred fifty-nine': '759', 'nineteen thousand': '19,000', 'Two hundred eighty-nine': '289',
+NUM = {'three': '3', 'seven hundred fifty-nine': '759', 'nineteen thousand': '19,000', 'Two hundred eighty-nine': '289',
        'five hundred ton': '500-ton', 'Ten': '10', 'ninety': '90', 'seven': '7'}
-HL = {'competitor', 'likes.', 'search.', 'stop', 'one', 'month.', 'miss', 'sell', 'book.', 'go!', 'website!', 'one.', 'excavators,', 'google', 'proof.', 'real', '759', '19,000', 'directly.', '289', '500-ton', 'closed', 'system.',
+HL = {'own', 'yours.', 'burned', 'works.', 'three', '3', 'spot', 'below!', 'area.', 'competitor', 'likes.', 'search.', 'stop', 'one', 'month.', 'miss', 'sell', 'book.', 'go!', 'website!', 'one.', 'excavators,', 'google', 'proof.', 'real', '759', '19,000', 'directly.', '289', '500-ton', 'closed', 'system.',
       '10', '90', 'pay.', '7', 'button', 'begging.', 'deal.'}
 
 def run(c): subprocess.run(c, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
@@ -130,7 +130,17 @@ SCRIPT['h6'] = [("Every week, buyers search for your machines...", 'search'),
                 ("and call your competitor instead.", 'rival')]
 SCRIPT['h9'] = [("Stop paying agencies for likes.", 'likes'),
                 ("Your buyers don't scroll. They search.", 'search')]
-clips = ([HOOK] if HOOK else []) + ['e1', 'e2', 'e3', 'e4']
+VER = os.environ.get('VER', 'v2')   # v3 = new close (f1, f2) instead of e4
+SCRIPT['f1'] = [("We built this for our own machinery company first.", 'own'),
+                ("Now we build it for yours.", None),
+                ("Live in seven days.", 'offer'),
+                ("Ten booked calls in ninety days, or you don't pay.", 'offer')]
+SCRIPT['f2'] = [("Burned by an agency before?", 'burned'),
+                ("That's why you don't pay unless it works.", 'burned'),
+                ("On the call, I'll show you who's searching for machines in your area.", 'search'),
+                ("Only three companies a month.", 'spots'),
+                ("Grab your spot below!", 'cta')]
+clips = ([HOOK] if HOOK else []) + ['e1', 'e2', 'e3'] + (['f1', 'f2'] if VER == 'v3' else ['e4'])
 t, cards, caps = 0.0, [], []
 for c in clips:
     f = f'gen/{c}.mp4'; d = dur(f); s0, s1 = speech_span(f)
@@ -225,6 +235,9 @@ def imagine_panel(name, d_):
 
 def make(k, d_):
     if k == 'imagine': return imagine_panel(k, d_)
+    if k == 'own': return media_panel(k, 'Built for our own company first.', {'own'}, f'{SRC}/siteA.mp4', 9.0, '864:714:288:138', d_)
+    if k == 'burned': return text_panel(k, 'BURNED?', 'You don’t pay unless it works.', {'don’t', 'pay'})
+    if k == 'spots': return text_panel(k, '3 spots', 'per month. That’s it.', {'month.'})
     if k == 'rival': return text_panel(k, 'LOST', 'to your competitor.', {'competitor.'})
     if k == 'likes': return text_panel(k, 'LIKES', 'don’t buy excavators.', {'don’t', 'buy'})
     if k == 'scpos': return media_panel(k, 'Page one of Google.', {'page', 'one'}, f'{SRC}/sc.mp4', 0.4, '651:104:329:66', d_)
@@ -289,5 +302,5 @@ fl.append('[0:a]highpass=f=60,acompressor=threshold=-20dB:ratio=3,loudnorm=I=-14
 open('build/graph.txt', 'w').write(';\n'.join(fl))
 run(['ffmpeg', '-y'] + inp + ['-filter_complex_script', 'build/graph.txt', '-map', '[vout]', '-map', '[aout]',
      '-t', f'{TOTAL:.3f}', '-c:v', 'libx264', '-crf', '23', '-preset', 'medium', '-maxrate', '6M', '-bufsize', '12M', '-c:a', 'aac', '-b:a', '192k',
-     '-movflags', '+faststart', f'heavy_acquisition_ad_v2{("_" + HOOK) if HOOK else ""}_9x16.mp4'])
+     '-movflags', '+faststart', f'heavy_acquisition_ad_{VER}{("_" + HOOK) if HOOK else ""}_9x16.mp4'])
 print('ok', round(TOTAL, 1), 's', len(cardfiles), 'cards', len(caps), 'captions')
