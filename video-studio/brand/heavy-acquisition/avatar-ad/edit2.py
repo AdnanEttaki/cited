@@ -235,7 +235,7 @@ def imagine_panel(name, d_):
 
 def make(k, d_):
     if k == 'imagine': return imagine_panel(k, d_)
-    if k == 'own': return media_panel(k, 'Built for our own company first.', {'own'}, f'{SRC}/siteA.mp4', 9.0, '864:714:288:138', d_)
+    if k == 'own': return media_panel(k, 'Built for our own company.', {'own'}, f'{SRC}/siteA.mp4', 9.0, '864:714:288:138', d_)
     if k == 'burned': return text_panel(k, 'BURNED?', 'You don’t pay unless it works.', {'don’t', 'pay'})
     if k == 'spots': return text_panel(k, '3 spots', 'per month. That’s it.', {'month.'})
     if k == 'rival': return text_panel(k, 'LOST', 'to your competitor.', {'competitor.'})
