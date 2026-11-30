@@ -93,9 +93,11 @@ fr = Image.new('RGBA', (VW, VH), (0, 0, 0, 0)); d = ImageDraw.Draw(fr)
 for y0 in (0, VH - 24):
     d.rectangle([0, y0, VW, y0 + 24], fill=BLK)
     for x in range(-48, VW + 48, 48): d.polygon([(x, y0 + 24), (x + 24, y0 + 24), (x + 48, y0), (x + 24, y0)], fill=YEL)
-im = LOGO.resize((80, 80), Image.LANCZOS); fr.alpha_composite(im, (50, 60))
-d.text((144, 62), 'HEAVY', font=font(FB, 38), fill=WHT); d.text((145, 106), 'ACQUISITION', font=font(FX, 16), fill=YEL)
 fr.save('build/vframe.png')
+lg = Image.new('RGBA', (VW, VH), (0, 0, 0, 0)); dl = ImageDraw.Draw(lg)
+lg.alpha_composite(LOGO.resize((80, 80), Image.LANCZOS), (50, 60))
+dl.text((144, 62), 'HEAVY', font=font(FB, 38), fill=WHT); dl.text((145, 106), 'ACQUISITION', font=font(FX, 16), fill=YEL)
+lg.save('build/vlogo.png')
 btn = Image.new('RGBA', (VW, VH), (0, 0, 0, 0)); d = ImageDraw.Draw(btn)
 d.rounded_rectangle([1340, 900, 1890, 1030], radius=65, fill=YEL)
 bf = font(FB, 50); tx = 'BOOK YOUR CALL ↓'; d.text((1615 - d.textlength(tx, font=bf) / 2, 935), tx, font=bf, fill=BLK)
@@ -123,15 +125,15 @@ run(['ffmpeg', '-y', '-f', 'concat', '-safe', '0', '-i', 'build/vclips.txt', '-v
 
 # ---------- composite ----------
 on = '+'.join(f'between(t,{a:.2f},{b:.2f})' for a, b, _ in cardfiles) or '0'
-inp = ['-i', 'build/vavatar.mp4', '-loop', '1', '-i', 'build/vframe.png', '-loop', '1', '-i', 'build/vbutton.png']
+inp = ['-i', 'build/vavatar.mp4', '-loop', '1', '-i', 'build/vframe.png', '-loop', '1', '-i', 'build/vbutton.png', '-loop', '1', '-i', 'build/vlogo.png']
 fl = ['[0:v]split=3[bgs][avc][avs]',
       f'[bgs]scale={VW}:-2,crop={VW}:{VH},boxblur=30:3,eq=brightness=-0.35[bg]',
       f'[avc]scale={AV_W}:{VH}[a1]', f'[avs]scale={AV_W}:{VH}[a2]',
       f'[bg][a1]overlay={(VW - AV_W) // 2}:0:enable=\'not({on})\'[b0]',
       f'[b0][a2]overlay={LEFT_W}:0:enable=\'{on}\'[b1]',
       f'[b1]drawbox=x=0:y=0:w={LEFT_W}:h={VH}:color=0x111111:t=fill:enable=\'{on}\'[b2]',
-      f'[b2][1:v]overlay=0:0[b3]']
-last = 'b3'; idx = 3
+      f'[b2][1:v]overlay=0:0[b3]', f'[b3][3:v]overlay=0:0:enable=\'not({on})\'[b4]']
+last = 'b4'; idx = 4
 for i, (a, b, p) in enumerate(cardfiles):
     inp += ['-itsoffset', f'{a:.3f}', '-i', p]
     fl.append(f'[{idx}:v]scale={CARD_W}:{CARD_H}[cs{i}]')
