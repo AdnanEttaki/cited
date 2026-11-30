@@ -33,7 +33,7 @@ SCRIPT = {
 }
 NUM = {'seven hundred fifty-nine': '759', 'nineteen thousand': '19,000', 'Two hundred eighty-nine': '289',
        'five hundred ton': '500-ton', 'Ten': '10', 'ninety': '90', 'seven': '7'}
-HL = {'one', 'month.', 'miss', 'sell', 'book.', 'go!', 'website!', 'one.', 'excavators,', 'google', 'proof.', 'real', '759', '19,000', 'directly.', '289', '500-ton', 'closed', 'system.',
+HL = {'competitor', 'likes.', 'search.', 'stop', 'one', 'month.', 'miss', 'sell', 'book.', 'go!', 'website!', 'one.', 'excavators,', 'google', 'proof.', 'real', '759', '19,000', 'directly.', '289', '500-ton', 'closed', 'system.',
       '10', '90', 'pay.', '7', 'button', 'begging.', 'deal.'}
 
 def run(c): subprocess.run(c, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
@@ -125,7 +125,12 @@ def caption_png(i, text):
     p = f'build/cap_{i}.png'; im.save(p); return p
 
 # ---------- timeline ----------
-clips = ['e1', 'e2', 'e3', 'e4']
+HOOK = os.environ.get('HOOK', '')   # '', 'h6' or 'h9': extra 5s hook clip before e1
+SCRIPT['h6'] = [("Every week, buyers search for your machines...", 'search'),
+                ("and call your competitor instead.", 'rival')]
+SCRIPT['h9'] = [("Stop paying agencies for likes.", 'likes'),
+                ("Your buyers don't scroll. They search.", 'search')]
+clips = ([HOOK] if HOOK else []) + ['e1', 'e2', 'e3', 'e4']
 t, cards, caps = 0.0, [], []
 for c in clips:
     f = f'gen/{c}.mp4'; d = dur(f); s0, s1 = speech_span(f)
@@ -220,6 +225,8 @@ def imagine_panel(name, d_):
 
 def make(k, d_):
     if k == 'imagine': return imagine_panel(k, d_)
+    if k == 'rival': return text_panel(k, 'LOST', 'to your competitor.', {'competitor.'})
+    if k == 'likes': return text_panel(k, 'LIKES', 'don’t buy excavators.', {'don’t', 'buy'})
     if k == 'scpos': return media_panel(k, 'Page one of Google.', {'page', 'one'}, f'{SRC}/sc.mp4', 0.4, '651:104:329:66', d_)
     if k == 'miss': return text_panel(k, 'MISSED', 'buyer = machine not sold.', {'not', 'sold.'})
     if k == 'search': return search_panel(k, d_)
@@ -282,5 +289,5 @@ fl.append('[0:a]highpass=f=60,acompressor=threshold=-20dB:ratio=3,loudnorm=I=-14
 open('build/graph.txt', 'w').write(';\n'.join(fl))
 run(['ffmpeg', '-y'] + inp + ['-filter_complex_script', 'build/graph.txt', '-map', '[vout]', '-map', '[aout]',
      '-t', f'{TOTAL:.3f}', '-c:v', 'libx264', '-crf', '23', '-preset', 'medium', '-maxrate', '6M', '-bufsize', '12M', '-c:a', 'aac', '-b:a', '192k',
-     '-movflags', '+faststart', 'heavy_acquisition_ad_v2_9x16.mp4'])
+     '-movflags', '+faststart', f'heavy_acquisition_ad_v2{("_" + HOOK) if HOOK else ""}_9x16.mp4'])
 print('ok', round(TOTAL, 1), 's', len(cardfiles), 'cards', len(caps), 'captions')
