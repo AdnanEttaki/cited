@@ -121,14 +121,27 @@ overlay('s7', head='Now I build the same system for your excavation business.', 
         cap='10 booked calls in 90 days, or you don’t pay.', caphl={'10', '90', 'don’t', 'pay.'}, center=True,
         hs=int(80 * (1 if FMT == '9x16' else .9)), cs=int(56 * (1 if FMT == '9x16' else .85)))
 
-seg('s1', 3.5, 's1', 'src/siteA.mp4', 6.0, '864:714:288:138')
-seg('s2', 4.0, 's2', 'src/siteB.mp4', 7.0, '720:565:360:192')
-seg('s3', 5.0, 's3', 'src/sc.mp4', 0.4, '1371:509:329:66')
-seg('s4', 4.0, 's4', 'src/lead_blur.png', 0, '470:280:275:160', still=True, zoom=True)
-seg('s5', 3.0, 's5', 'src/lead_blur.png', 0, '470:280:275:160', still=True)
-seg('s6a', 2.5, 's6a'); seg('s6b', 2.5, 's6b'); seg('s7', 5.5, 's7')
+VO = 'vo'  # Brooks (ElevenLabs engine via Higgsfield), one mp3 per scene
+LEAD, PAD = 0.2, 0.55
+def vlen(n): return float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f'{VO}/{n}.mp3']))
+D = {n: round(max(m, LEAD + vlen(n) + PAD), 2) for n, m in
+     [('s1', 3.0), ('s2', 3.5), ('s3', 4.5), ('s4', 4.0), ('s5', 3.0), ('s6a', 2.5), ('s6b', 2.5), ('s7', 5.5)]}
+D['s7'] += 0.8  # hold the offer on screen
+seg('s1', D['s1'], 's1', 'src/siteA.mp4', 6.0, '864:714:288:138')
+seg('s2', D['s2'], 's2', 'src/siteB.mp4', 7.0, '720:565:360:192')
+seg('s3', D['s3'], 's3', 'src/sc.mp4', 0.4, '1371:509:329:66')
+seg('s4', D['s4'], 's4', 'src/lead_blur.png', 0, '470:280:275:160', still=True, zoom=True)
+seg('s5', D['s5'], 's5', 'src/lead_blur.png', 0, '470:280:275:160', still=True)
+seg('s6a', D['s6a'], 's6a'); seg('s6b', D['s6b'], 's6b'); seg('s7', D['s7'], 's7')
 names = ['s1', 's2', 's3', 's4', 's5', 's6a', 's6b', 's7']
 open(f'list_{FMT}.txt', 'w').write(''.join(f"file '{SEG}/{n}.mp4'\n" for n in names))
-run(['ffmpeg', '-y', '-f', 'concat', '-safe', '0', '-i', f'list_{FMT}.txt', '-c:v', 'libx264', '-crf', '18',
-     '-preset', 'medium', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', f'proof_{FMT}.mp4'])
-print('ok', FMT)
+run(['ffmpeg', '-y', '-f', 'concat', '-safe', '0', '-i', f'list_{FMT}.txt', '-c', 'copy', f'{SEG}/silent.mp4'])
+# voice track: each line starts LEAD s into its scene
+ins, fl, t = [], [], 0.0
+for i, n in enumerate(names):
+    ins += ['-i', f'{VO}/{n}.mp3']; fl.append(f'[{i+1}:a]adelay={int((t+LEAD)*1000)}:all=1[a{i}]'); t += D[n]
+fl.append(''.join(f'[a{i}]' for i in range(len(names))) + f'amix=inputs={len(names)}:normalize=0,'
+          'highpass=f=70,acompressor=threshold=-18dB:ratio=3,loudnorm=I=-14:TP=-1.5:LRA=7,apad[out]')
+run(['ffmpeg', '-y', '-i', f'{SEG}/silent.mp4'] + ins + ['-filter_complex', ';'.join(fl), '-map', '0:v', '-map', '[out]',
+     '-c:v', 'copy', '-c:a', 'aac', '-b:a', '160k', '-ar', '48000', '-t', str(round(t, 3)), '-movflags', '+faststart', f'proof_{FMT}.mp4'])
+print('ok', FMT, round(t, 1), 's')
