@@ -1,0 +1,441 @@
+<!doctype html><html><head><meta charset="utf-8"><style>*{box-sizing:border-box;margin:0;padding:0}
+body{width:1920px;height:1080px;background:#0b0b0b;overflow:hidden;font-family:Inter,sans-serif}
+#stage{width:960px;height:540px;zoom:2;position:relative;overflow:hidden;background:#111;color:#fff;font-weight:800;letter-spacing:-.02em}
+.y{color:#FFCD11}
+.bg{position:absolute;inset:0;background:radial-gradient(90% 80% at 50% 40%,#1d1d1d 0%,#121212 60%,#0a0a0a 100%)}
+.bg:after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:40px 40px}
+.sc{position:absolute;inset:0;opacity:0}
+.cam,.vis{position:absolute;inset:0}
+.cam{transform-origin:50% 45%}
+.vis>*{position:absolute}
+.bgn{position:absolute;right:-10px;bottom:-60px;font:900 300px/1 Inter;color:rgba(255,205,17,.045);letter-spacing:-.06em}
+.vis *{animation-fill-mode:both;animation-play-state:paused}
+/* header */
+header{position:absolute;left:0;right:0;top:12px;height:50px;display:flex;align-items:center;padding:0 48px;gap:9px}
+.logo{width:46px;height:46px;filter:drop-shadow(0 2px 6px rgba(0,0,0,.5))}
+.brand{display:flex;flex-direction:column;line-height:1}.brand span{font:900 21px Inter;letter-spacing:-.02em}.brand b{font:800 8.5px Inter;letter-spacing:.34em;color:#FFCD11;margin-top:2px}
+#chap{margin-left:auto;font:800 11px Inter;letter-spacing:.14em;color:#FFCD11;background:rgba(255,205,17,.1);border:1px solid rgba(255,205,17,.35);padding:4px 9px;border-radius:3px}
+.topstripe{position:absolute;left:0;right:0;top:0;height:6px;background:repeating-linear-gradient(-45deg,#FFCD11 0 10px,#111 10px 20px)}
+#prog{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.08)}
+#prog i{display:block;height:100%;width:0;background:#FFCD11}
+/* captions */
+#caps{position:absolute;left:40px;right:40px;bottom:22px;height:60px}
+.cap{position:absolute;left:0;right:0;bottom:0;text-align:center;font:900 27px/1.15 Inter;letter-spacing:-.025em;opacity:0;text-shadow:0 3px 12px rgba(0,0,0,.8)}
+.cap .w{display:inline-block;opacity:0}
+.cap .hlw{color:#111;background:#FFCD11;padding:0 6px;margin:0 -2px;border-radius:3px;text-shadow:none;box-shadow:0 4px 0 #b38f00}
+/* type */
+.big{font:900 76px/1 Inter;letter-spacing:-.05em}
+.big2{font:900 52px/1 Inter;letter-spacing:-.045em}
+.h2{font:900 44px/1.02 Inter;letter-spacing:-.04em}
+.h3{font:900 30px/1 Inter;letter-spacing:-.035em}
+.cl,.cl2{font:900 14px Inter;letter-spacing:.14em;color:#bbb}
+.cl2{font-size:22px;color:#fff;letter-spacing:.02em}
+.note{white-space:nowrap;font:600 11px Inter;color:#888;letter-spacing:.02em}
+/* cards */
+.card{background:linear-gradient(160deg,#232323,#171717);border:1px solid #333;border-radius:14px;padding:18px 22px;box-shadow:0 18px 40px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.06)}
+.card .sub{position:absolute;font:900 26px/1 Inter;color:#FFCD11}.card .sub b{font-size:44px}
+.mega{font:900 120px/1 Inter;color:#FFCD11;letter-spacing:-.06em;margin-top:2px;text-shadow:0 6px 0 #8a6d00}
+.mega2{font:900 124px/1 Inter;letter-spacing:-.06em;text-shadow:0 7px 0 #333}
+.stamp{white-space:nowrap;font:900 32px/1 Inter;color:#111;background:#FFCD11;padding:12px 18px;border:4px solid #111;outline:3px solid #FFCD11;transform:rotate(-4deg);box-shadow:0 14px 30px rgba(0,0,0,.6)}
+.tag{font:900 13px Inter;letter-spacing:.06em;color:#fff;background:#2a2a2a;padding:7px 11px;border-radius:4px;box-shadow:0 6px 14px rgba(0,0,0,.5);transform:rotate(-3deg);white-space:nowrap}
+.tag2{font:800 12px Inter;letter-spacing:.1em;color:#ddd;border:1.5px solid #555;padding:6px 10px;border-radius:4px;white-space:nowrap}
+.sbar,.sbar2{height:48px;border-radius:24px;background:#fff;color:#222;display:flex;align-items:center;padding:0 18px;gap:12px;font:600 19px Inter;letter-spacing:0;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.sbar2{width:560px;height:58px;border-radius:29px;font-size:24px}
+.mag{width:16px;height:16px;border:3px solid #888;border-radius:50%;position:relative;flex:none}
+.mag:after{content:"";position:absolute;width:3px;height:8px;background:#888;right:-5px;bottom:-7px;transform:rotate(-45deg)}
+.blur{filter:blur(5px)}
+.caret{width:2px;height:28px;background:#1a73e8;margin-left:-10px}
+/* browser */
+.brow{background:#222;border-radius:10px;overflow:hidden;border:1px solid #3a3a3a;box-shadow:0 24px 50px rgba(0,0,0,.7)}
+.bbar{height:26px;background:#2c2c2c;display:flex;align-items:center;gap:6px;padding:0 10px}
+.bbar i{width:9px;height:9px;border-radius:50%;background:#555}.bbar i:first-child{background:#ff5f57}.bbar i:nth-child(2){background:#febc2e}.bbar i:nth-child(3){background:#28c840}
+.bbar span{margin-left:12px;font:600 11px Inter;color:#aaa;background:#1a1a1a;padding:3px 12px;border-radius:10px;letter-spacing:0}
+.bimg{position:absolute;left:0;right:0;top:26px;bottom:0;background-size:cover;background-position:center}
+.gsclbl{position:absolute;right:10px;bottom:10px;font:900 11px Inter;letter-spacing:.1em;background:#111;color:#FFCD11;padding:5px 8px;border-radius:3px}
+.stat{width:280px;height:86px;border-radius:10px;background:var(--c);padding:12px 16px;box-shadow:0 7px 0 rgba(0,0,0,.35),0 16px 30px rgba(0,0,0,.5)}
+.sl1{font:800 11px Inter;letter-spacing:.12em;opacity:.9}.sv{font:900 46px/1.1 Inter;letter-spacing:-.04em}
+/* inquiries */
+.ping{width:270px;height:32px;background:#1e1e1e;border:1px solid #333;border-left:4px solid #FFCD11;border-radius:6px;display:flex;align-items:center;gap:10px;padding:0 10px;font:900 11px Inter;letter-spacing:.08em}
+.ping span{font:600 11px Inter;color:#999;letter-spacing:0}
+.chat{border-radius:12px;overflow:hidden;border:1px solid #444;box-shadow:0 24px 50px rgba(0,0,0,.7);background:#efeae2}
+.chimg{position:absolute;inset:0;background-size:cover;background-position:0 0;background-repeat:no-repeat}
+.ring{position:absolute;border:3px solid #FFCD11;border-radius:8px;box-shadow:0 0 0 4px rgba(255,205,17,.3),0 0 24px rgba(255,205,17,.6)}
+/* pain chart */
+.chart{position:absolute;left:0;top:0;width:600px;height:420px}
+.vb{position:absolute;bottom:150px;width:48px;background:#3a3a3a;border-radius:4px 4px 0 0;box-shadow:inset 0 2px 0 rgba(255,255,255,.12);transform-origin:bottom}
+.mo{position:absolute;top:396px;width:48px;text-align:center;font:800 10px Inter;color:#777;letter-spacing:.08em}
+.qm{font:900 150px/1 Inter;color:#FFCD11}
+/* crew */
+.ic{width:256px;height:250px;border-radius:14px;background:linear-gradient(160deg,#232323,#171717);border:1px solid #333;padding:20px;box-shadow:0 18px 40px rgba(0,0,0,.6)}
+.ico{font-size:70px;line-height:1;width:80px;height:80px}.ico.svg{border-radius:50%;overflow:hidden}
+.il{margin-top:26px;font:800 12px Inter;letter-spacing:.14em;color:#999}.iv{font:900 28px/1.05 Inter;margin-top:6px}
+.zz{position:absolute;right:18px;top:20px;font:900 14px Inter;color:#666;letter-spacing:.1em}
+.bub{width:300px;background:#2b2b2b;border-radius:16px 16px 16px 4px;padding:16px 18px;font:700 22px Inter;letter-spacing:-.01em;box-shadow:0 14px 30px rgba(0,0,0,.6)}
+.bh{font:800 10px Inter;letter-spacing:.14em;color:#FFCD11;margin-bottom:6px}.tm{display:block;font:600 10px Inter;color:#888;margin-top:6px;text-align:right}
+.bub2{background:#2b2b2b;border-radius:14px;padding:4px 16px;font:900 26px Inter;color:#aaa}
+/* competitor */
+.road{left:0;right:0;top:278px;height:46px;background:#1e1e1e;border-top:2px solid #333;border-bottom:2px solid #333}
+.road:after{content:"";position:absolute;left:0;right:0;top:21px;height:4px;background:repeating-linear-gradient(90deg,#FFCD11 0 30px,transparent 30px 60px);opacity:.5}
+.yard{width:170px;height:120px;border:2px dashed #555;border-radius:8px;padding:10px}.yh{font:900 12px Inter;letter-spacing:.12em;color:#888;margin-bottom:6px}
+.truck{left:0;top:208px;width:190px;height:80px}
+.tbody{position:absolute;left:0;top:0;width:130px;height:56px;background:#e9e9e9;color:#111;font:900 12px Inter;letter-spacing:.1em;display:flex;align-items:center;justify-content:center;border-radius:4px}
+.tcab{position:absolute;left:134px;top:14px;width:52px;height:42px;background:#cfcfcf;border-radius:4px 14px 4px 4px}
+.truck i{position:absolute;top:50px;width:26px;height:26px;border-radius:50%;background:#222;border:5px solid #666}
+/* promise */
+.seal{width:260px;height:260px;border-radius:50%;background:repeating-conic-gradient(#FFCD11 0 6deg,#e6b800 6deg 12deg);display:flex;align-items:center;justify-content:center;box-shadow:0 20px 50px rgba(0,0,0,.7)}
+.sealin{width:200px;height:200px;border-radius:50%;background:#111;border:4px solid #FFCD11;display:flex;flex-direction:column;align-items:center;justify-content:center;font:900 16px/1.1 Inter;letter-spacing:.16em;color:#FFCD11;text-align:center}
+.sealin b{font-size:76px;letter-spacing:-.05em;color:#fff}
+.row2{font:900 22px Inter;letter-spacing:-.01em}.row2 s{color:#888;text-decoration-thickness:3px;text-decoration-color:#E5484D}
+/* old way */
+.grey{position:absolute;inset:0;filter:grayscale(1) brightness(.85)}
+.grey>*{position:absolute}
+.phone{width:180px;height:300px;border-radius:26px;background:#000;border:6px solid #2a2a2a;box-shadow:0 20px 40px rgba(0,0,0,.7);padding:10px}
+.pscr{position:absolute;inset:8px;border-radius:18px;background:#1a1a1a;display:flex;flex-direction:column;align-items:center;padding-top:26px}
+.pt{font:700 11px Inter;color:#999;letter-spacing:.04em}.pz{font:900 90px/1.1 Inter;margin-top:24px;color:#555}.pn{font:700 12px Inter;color:#888}
+.pscr.call{background:linear-gradient(#1f3b2a,#111)}.pav{width:74px;height:74px;border-radius:50%;background:#FFCD11;color:#111;font-size:40px;display:flex;align-items:center;justify-content:center;margin:22px 0 10px}
+.pbtn{position:absolute;bottom:22px;display:flex;gap:46px}.pbtn i{width:40px;height:40px;border-radius:50%;background:#e5484d}.pbtn i.g{background:#30a46c}
+/* steps */
+.line{height:3px;background:repeating-linear-gradient(90deg,#FFCD11 0 12px,transparent 12px 20px);transform-origin:left}
+.step{width:276px;height:270px;border-radius:14px;background:linear-gradient(160deg,#252525,#171717);border:1px solid #3a3a3a;padding:18px;box-shadow:0 18px 40px rgba(0,0,0,.6)}
+.sn{width:44px;height:44px;border-radius:50%;background:#FFCD11;color:#111;font:900 24px Inter;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 0 #8a6d00}
+.st{font:900 26px Inter;margin-top:12px;letter-spacing:-.03em}.sd{font:600 12px Inter;color:#aaa;letter-spacing:0;margin-top:2px}
+.simg{position:absolute;left:18px;right:18px;bottom:16px;height:104px;border-radius:8px;background-size:cover;background-position:center;border:1px solid #444}
+.mres{position:absolute;left:18px;right:18px;bottom:16px;display:flex;flex-direction:column;gap:6px}
+.mr{height:30px;border-radius:6px;background:#2d2d2d;font:600 10.5px/30px Inter;color:#999;padding:0 9px;letter-spacing:0;white-space:nowrap;overflow:hidden}
+.mr.top{background:#fff;color:#111;outline:3px solid #FFCD11}.mr b{font-weight:900}.mr span{color:#e8a400;margin-left:6px}
+.slots{position:absolute;left:18px;right:18px;bottom:16px;display:flex;gap:8px}
+.slot{flex:1;height:96px;border-radius:8px;background:#2d2d2d;font:900 15px Inter;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#888}
+.slot.pk{background:#FFCD11;color:#111;box-shadow:0 5px 0 #8a6d00}.slot em{font:900 9px Inter;letter-spacing:.12em;font-style:normal;margin-top:6px;background:#111;color:#FFCD11;padding:3px 5px;border-radius:2px}
+.badge{font:900 22px Inter;color:#111;background:#FFCD11;padding:8px 16px;border-radius:6px;box-shadow:0 5px 0 #8a6d00;transform:rotate(-2deg)}
+/* search */
+.res{width:560px;display:flex;flex-direction:column;gap:10px}
+.rr{background:#1e1e1e;border:1px solid #333;border-radius:10px;padding:11px 16px}
+.rr.top{background:#fff;color:#111;outline:4px solid #FFCD11;box-shadow:0 0 30px rgba(255,205,17,.35)}
+.r1{font:900 17px Inter;letter-spacing:-.01em}.rr .r2{font:600 12px Inter;color:#888;letter-spacing:0;margin-top:2px}.rr.top .r1{color:#1a0dab}.rr.top .r2{color:#444}
+/* picture */
+.calw{width:430px;height:190px;border-radius:12px;background:#1b1b1b;border:1px solid #333}
+.cd{position:absolute;top:8px;width:80px;text-align:center;font:800 10px Inter;color:#888;letter-spacing:.12em}
+.cd:nth-child(1){left:6px}.cd:nth-child(2){left:90px}.cd:nth-child(3){left:174px}.cd:nth-child(4){left:258px}.cd:nth-child(5){left:342px}
+.job{position:absolute;width:80px;height:44px;border-radius:6px;background:#FFCD11;color:#111;font:900 10.5px/1.1 Inter;padding:7px;letter-spacing:-.01em;box-shadow:0 3px 0 #8a6d00}
+/* faq */
+.fq{width:424px;height:132px;border-radius:12px;background:linear-gradient(160deg,#242424,#181818);border:1px solid #383838;padding:16px 18px;box-shadow:0 14px 30px rgba(0,0,0,.6)}
+.q{font:900 19px Inter;letter-spacing:-.02em}.an{margin-top:12px;font:800 16px/1.3 Inter;color:#111;background:#FFCD11;padding:8px 11px;border-radius:6px;letter-spacing:-.01em}
+/* cta */
+.spots{position:absolute;left:48px;top:126px;display:flex;gap:14px}
+.spot{width:120px;height:120px;border-radius:12px;background:#1d1d1d;border:2px solid #FFCD11;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font:900 11px Inter;letter-spacing:.12em;color:#FFCD11}
+.spot .ico{width:54px;height:54px}
+.key{width:460px;height:76px;border-radius:14px;background:#8a6d00}
+.kin{position:absolute;inset:0 0 8px 0;border-radius:14px;background:linear-gradient(#ffd83d,#FFCD11);color:#111;font:900 25px/68px Inter;text-align:center;letter-spacing:-.02em;box-shadow:inset 0 2px 0 rgba(255,255,255,.6)}
+.rip{position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-20px;border-radius:50%;border:4px solid #fff;opacity:0}
+.arrow{font:900 44px/1 Inter;color:#FFCD11}
+/* overlays */
+#slash{position:absolute;inset:0;pointer-events:none;z-index:50}
+#slash .s1,#slash .s2{position:absolute;top:-200px;height:940px;transform:skewX(-22deg)}
+#slash .s1{width:1500px;background:#FFCD11}
+#slash .s2{width:90px;background:repeating-linear-gradient(-45deg,#111 0 14px,#FFCD11 14px 28px)}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;z-index:49;pointer-events:none}
+/* ---------- animations (delay = --d from scene start) ---------- */
+.slam{animation:slam .42s cubic-bezier(.2,.9,.3,1.25) var(--d) both}
+@keyframes slam{from{scale:1.9;opacity:0;filter:blur(6px)}}
+.slam2{animation:slam2 .3s cubic-bezier(.5,0,.8,.4) var(--d) both}
+@keyframes slam2{from{scale:2.8;opacity:0}}
+.pop{animation:pop .45s cubic-bezier(.2,.9,.3,1.5) var(--d) both}
+@keyframes pop{from{scale:0;opacity:0}}
+.up{animation:up .6s cubic-bezier(.2,.9,.3,1.12) var(--d) both}
+@keyframes up{from{translate:0 120px;opacity:0;scale:.92}}
+.sl{animation:sl .55s cubic-bezier(.2,.9,.3,1.15) var(--d) both}
+@keyframes sl{from{translate:340px 0;opacity:0}}
+.drop{animation:drop .55s cubic-bezier(.2,.9,.3,1.3) var(--d) both}
+@keyframes drop{from{translate:0 -90px;opacity:0}}
+.grow{animation:grow .55s cubic-bezier(.2,.9,.3,1.2) var(--d) both}
+@keyframes grow{from{scale:1 0}}
+.grow2{animation:grow2 .9s cubic-bezier(.3,.8,.3,1) var(--d) both}
+@keyframes grow2{from{scale:0 1}}
+.spin{animation:spin .8s cubic-bezier(.2,.9,.3,1.2) var(--d) both,spin2 14s linear var(--d) infinite}
+@keyframes spin{from{scale:0;opacity:0}}
+@keyframes spin2{to{rotate:360deg}}
+.spin .sealin{animation:unspin 14s linear var(--d) infinite}
+@keyframes unspin{to{rotate:-360deg}}
+.swap{animation:swap .5s cubic-bezier(.2,.9,.3,1) var(--d) both}
+@keyframes swap{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.wipe{animation:wipe .45s cubic-bezier(.2,.9,.3,1) var(--d) both}
+@keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.drive{animation:drive 2.6s cubic-bezier(.4,0,.6,1) var(--d) both}
+@keyframes drive{from{translate:-240px 0}to{translate:1000px 0}}
+.press{animation:press .25s ease var(--d) both}
+@keyframes press{50%{translate:0 7px}}
+.rip{animation:rip .7s ease-out var(--d) both}
+@keyframes rip{0%{opacity:.9;scale:1}100%{opacity:0;scale:12}}
+.wig>*,.wig{rotate:0deg}
+.tag.wig{animation:pop .45s cubic-bezier(.2,.9,.3,1.5) var(--d) both,wig 1.3s ease-in-out calc(var(--d) + .45s) infinite alternate}
+@keyframes wig{from{rotate:-2.5deg}to{rotate:2.5deg}}
+.ringing{animation:up .6s cubic-bezier(.2,.9,.3,1.12) var(--d) both,ring .12s linear calc(var(--d) + .3s) infinite alternate}
+@keyframes ring{from{rotate:-3deg}to{rotate:3deg}}
+.arrow.bob{animation:drop .55s cubic-bezier(.2,.9,.3,1.3) var(--d) both,bob .5s ease-in-out calc(var(--d) + .55s) infinite alternate}
+@keyframes bob{to{scale:1 1.2}}
+.ring.pop{animation:pop .45s cubic-bezier(.2,.9,.3,1.5) var(--d) both,glow .7s ease-in-out calc(var(--d) + .45s) infinite alternate}
+@keyframes glow{to{opacity:.55}}
+
+.kb{position:absolute;white-space:nowrap;background:#fff;color:#111;font:600 15px Inter;letter-spacing:0;padding:9px 14px;border-radius:2px 10px 10px 10px;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.priv{position:absolute;right:10px;top:10px;font:900 10px Inter;letter-spacing:.12em;background:#111;color:#FFCD11;padding:5px 8px;border-radius:3px}
+
+/* CTA v2 */
+.only3{font:900 230px/1 Inter;color:#FFCD11;letter-spacing:-.08em;text-shadow:0 10px 0 #8a6d00}
+.capbox{width:312px;border-radius:14px;background:linear-gradient(160deg,#242424,#171717);border:1px solid #3a3a3a;padding:16px 18px;box-shadow:0 18px 40px rgba(0,0,0,.6)}
+.cbh{font:900 12px Inter;letter-spacing:.16em;color:#999;margin-bottom:10px}
+.cap-row{position:relative;display:flex;align-items:center;gap:10px;height:48px;border-top:1px solid #2e2e2e}
+.cn{font:900 14px Inter;width:62px}.cs{font:900 11px Inter;letter-spacing:.12em;color:#30d158}
+.cbar{flex:1;height:14px;border-radius:7px;background:#2c2c2c;overflow:hidden}.cbar i{display:block;height:100%;background:repeating-linear-gradient(-45deg,#FFCD11 0 8px,#e0b400 8px 16px);transform-origin:left}
+.why{font:800 20px Inter;color:#999;letter-spacing:-.01em}.why b{color:#fff;font-weight:900}
+.uline{height:5px;background:repeating-linear-gradient(-45deg,#FFCD11 0 8px,#111 8px 16px);transform-origin:left}
+.bigcta{font:900 56px/.98 Inter;letter-spacing:-.05em}
+.chks{position:absolute;left:48px;top:0}
+.chk{position:absolute;left:0;white-space:nowrap;font:800 16px Inter;letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
+.chk i{font-style:normal;width:26px;height:26px;border-radius:50%;background:#FFCD11;color:#111;font:900 15px/26px Inter;text-align:center;flex:none}
+.bk{width:312px;height:290px;border-radius:14px;background:#fff;color:#111;padding:14px 16px;box-shadow:0 24px 50px rgba(0,0,0,.7),0 0 0 4px rgba(255,205,17,.9)}
+.bkh{display:flex;gap:10px;align-items:center}.bkl{width:38px;height:38px}
+.bkh b{display:block;font:900 15px Inter}.bkh span{font:600 11px Inter;color:#777;letter-spacing:0}
+.bkd{display:flex;gap:6px;margin-top:12px}.dd{flex:1;border-radius:8px;background:#f1f1f1;text-align:center;font:900 15px Inter;padding:5px 0}.dd b{display:block;font:800 8.5px Inter;color:#888;letter-spacing:.1em}
+.dd.on{background:#111;color:#FFCD11}.dd.on b{color:#FFCD11}
+.bks{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.ts{height:38px;border-radius:8px;border:2px solid #e2e2e2;font:900 14px/34px Inter;text-align:center}
+.ts.pick{animation:pick .25s ease var(--pk,1550ms) both}
+@keyframes pick{to{background:#FFCD11;border-color:#111}}
+.bkok{position:absolute;left:16px;right:16px;bottom:14px;height:44px;border-radius:9px;background:#111;color:#FFCD11;font:900 18px/44px Inter;text-align:center;letter-spacing:.04em}
+.cur{position:absolute;width:0;height:0;border-left:11px solid transparent;border-right:11px solid transparent;border-bottom:26px solid #111;rotate:-30deg;filter:drop-shadow(0 2px 2px rgba(0,0,0,.4));outline:none;left:260px;top:250px;animation:cur .9s cubic-bezier(.4,0,.2,1) 650ms both,clk .15s ease 1500ms both}
+@keyframes cur{from{left:260px;top:250px;opacity:0}to{left:228px;top:146px;opacity:1}}
+@keyframes clk{50%{scale:.8}}
+.bb{width:864px;height:52px;border-radius:10px;padding:5px;background:repeating-linear-gradient(-45deg,#FFCD11 0 12px,#111 12px 24px);animation:drop .55s cubic-bezier(.2,.9,.3,1.3) var(--d) both,pulse .7s ease-in-out calc(var(--d) + .55s) infinite alternate}
+@keyframes pulse{to{scale:1.025}}
+.bbi{height:42px;border-radius:7px;background:#FFCD11;color:#111;font:900 26px/42px Inter;text-align:center;letter-spacing:.02em}
+.bba{position:absolute;right:40px;top:4px;font:900 34px/1 Inter;color:#111;animation:bob .45s ease-in-out infinite alternate}
+</style></head><body>
+<div id="stage">
+ <div class="bg"></div>
+ <section class="sc" data-s="0.0" data-e="8.65" data-tr="none" data-label="01 · THE OFFER"><div class="bgn">01</div><div class="cam"><div class="vis">
+<div class="big k1 slam" data-at="-0.5" style="left:48px;top:92px">EXCAVATION</div>
+<div class="big k1 slam y" data-at="-0.2" style="left:48px;top:166px">OWNERS.</div>
+<div class="card pop" data-at="1.5" style="--d:1500ms;left:560px;top:84px;width:350px;height:178px">
+  <div class="cl">BOOKED CALLS</div>
+  <div class="mega"><span class="cnt" data-at="1.55" style="--d:1550ms;" data-to="10" data-dur="0.9">10</span></div>
+  <div class="sub pop" data-at="2.5" style="--d:2500ms;left:200px;top:96px;">IN <b>90</b><br>DAYS</div>
+</div>
+<div class="stamp slam2" data-at="3.55" style="--d:3550ms;left:560px;top:290px">OR YOU DON'T PAY</div>
+<div class="sbar up" data-at="4.95" style="--d:4950ms;left:48px;top:300px;width:470px">
+  <span class="mag"></span><span class="blur">excavation ███ ██</span>
+</div>
+<div class="tag pop wig" data-at="6.75" style="--d:6750ms;left:330px;top:276px">THE ONE SEARCH ↓ AT THE END</div>
+</div></div></section>
+<section class="sc" data-s="8.65" data-e="21.45" data-tr="slash" data-label="02 · THE PROOF"><div class="bgn">02</div><div class="cam"><div class="vis">
+<div class="tag pop" data-at="10.2" style="--d:1550ms;left:48px;top:76px;background:#FFCD11;color:#111111">HERE'S PROOF</div>
+<div class="tag2 pop" data-at="10.5" style="--d:1850ms;left:192px;top:76px">REAL DATA · NOT A MOCKUP</div>
+<div class="brow up" data-at="11.3" style="--d:2650ms;left:48px;top:112px;width:560px;height:290px">
+  <div class="bbar"><i></i><i></i><i></i><span>etk machinery website</span></div>
+  <div class="bimg" style="background-image:url(assets/site1.jpg)"></div>
+  <div class="bimg swap" data-at="13.6" style="--d:4950ms;background-image:url(assets/gsc.jpg);background-position:23% 0;background-size:230% auto"></div>
+  <div class="gsclbl pop" data-at="13.75" style="--d:5100ms;">GOOGLE SEARCH CONSOLE</div>
+</div>
+<div class="stat sl" data-at="14.5" style="--d:5850ms;left:636px;top:112px;--c:#4285F4"><div class="sl1">TOTAL CLICKS</div><div class="sv"><span class="cnt" data-at="14.55" style="--d:5900ms;" data-to="759" data-dur="1.2">759</span></div></div>
+<div class="stat sl" data-at="16.42" style="--d:7770ms;left:636px;top:210px;--c:#7B3FE4"><div class="sl1">IMPRESSIONS · TOTAL</div><div class="sv"><span class="cnt" data-at="16.47" style="--d:7820ms;" data-to="19300" data-dur="1.6" data-fmt="comma">19,300</span></div></div>
+<div class="stat sl" data-at="19.0" style="--d:10350ms;left:636px;top:308px;--c:#E8710A"><div class="sl1">AVG. POSITION</div><div class="sv"><span class="cnt" data-at="19.6" style="--d:10950ms;" data-from="40" data-to="5.9" data-dur="1.4" data-fmt="dec1">5.9</span></div></div>
+<div class="tag pop wig" data-at="20.6" style="--d:11950ms;left:790px;top:330px;background:#FFCD11;color:#111111">PAGE 1</div>
+</div></div></section>
+<section class="sc" data-s="21.45" data-e="27.75" data-tr="punch" data-label="02 · THE PROOF"><div class="bgn">03</div><div class="cam"><div class="vis">
+<div class="mega2 pop" data-at="21.6" style="--d:150ms;left:48px;top:70px"><span class="cnt" data-at="22.3" style="--d:850ms;" data-to="289" data-dur="1.6">289</span><span class="y">+</span></div>
+<div class="cl2 up" data-at="23.5" style="--d:2050ms;left:54px;top:205px">BUYER INQUIRIES</div>
+<div class="ping up" data-at="22.4" style="--d:950ms;left:48px;top:250px"><b>NEW INQUIRY</b><span>buyer · machinery</span></div><div class="ping up" data-at="22.72" style="--d:1270ms;left:48px;top:288px"><b>NEW INQUIRY</b><span>buyer · excavator</span></div><div class="ping up" data-at="23.04" style="--d:1590ms;left:48px;top:326px"><b>NEW INQUIRY</b><span>buyer · dozer</span></div><div class="ping up" data-at="23.36" style="--d:1910ms;left:48px;top:364px"><b>NEW INQUIRY</b><span>buyer · loader</span></div>
+<div class="chat up" data-at="24.85" style="--d:3400ms;left:380px;top:84px;width:540px;height:270px">
+  <div class="chimg" style="background-image:url(assets/lead.jpg);filter:blur(6px) saturate(.6);inset:-12px"></div><div class="priv">CUSTOMER DETAILS HIDDEN</div><div class="kb pop" data-at="25.3" style="--d:3850ms;left:18px;top:98px">I'm looking for an excavator 500t</div>
+  <div class="ring pop" data-at="26.0" style="--d:4550ms;left:12px;top:92px;width:292px;height:44px"></div>
+</div>
+<div class="tag pop wig" data-at="26.05" style="--d:4600ms;left:470px;top:335px;background:#FFCD11;color:#111111;font-size:20px">500-TON EXCAVATOR REQUEST</div>
+<div class="note pop" data-at="26.4" style="--d:4950ms;left:700px;top:372px">real inquiry · private info hidden</div>
+</div></div></section>
+<section class="sc" data-s="27.75" data-e="35.45" data-tr="slash" data-label="03 · THE PROBLEM"><div class="bgn">04</div><div class="cam"><div class="vis">
+<div class="h2 slam" data-at="28.3" style="--d:550ms;left:48px;top:78px">YOUR BUSINESS<span class="y">?</span></div>
+<div class="chart"><div class="vb grow" data-at="29.7" style="--d:1950ms;left:70px;height:120px;"></div><div class="vb grow" data-at="29.79" style="--d:2040ms;left:132px;height:40px;"></div><div class="vb grow" data-at="29.88" style="--d:2130ms;left:194px;height:150px;background:#FFCD11"></div><div class="vb grow" data-at="29.97" style="--d:2220ms;left:256px;height:60px;"></div><div class="vb grow" data-at="30.06" style="--d:2310ms;left:318px;height:30px;"></div><div class="vb grow" data-at="30.15" style="--d:2400ms;left:380px;height:135px;background:#FFCD11"></div><div class="vb grow" data-at="30.24" style="--d:2490ms;left:442px;height:55px;"></div><div class="vb grow" data-at="30.33" style="--d:2580ms;left:504px;height:95px;"></div><div class="mo" style="left:70px">JAN</div><div class="mo" style="left:132px">FEB</div><div class="mo" style="left:194px">MAR</div><div class="mo" style="left:256px">APR</div><div class="mo" style="left:318px">MAY</div><div class="mo" style="left:380px">JUN</div><div class="mo" style="left:442px">JUL</div><div class="mo" style="left:504px">AUG</div></div>
+<div class="tag2 pop" data-at="30.9" style="--d:3150ms;left:600px;top:120px;font-size:16px">WORD OF MOUTH</div>
+<div class="tag pop wig" data-at="32.3" style="--d:4550ms;left:155px;top:150px;background:#FFCD11;color:#111111">GOOD MONTH</div>
+<div class="tag pop wig" data-at="33.3" style="--d:5550ms;left:300px;top:300px;background:#E5484D">SLOW MONTH</div>
+<div class="qm pop" data-at="34.25" style="--d:6500ms;left:700px;top:150px">?</div>
+<div class="cl2 up" data-at="34.4" style="--d:6650ms;left:640px;top:330px;font-size:20px">YOU NEVER REALLY KNOW</div>
+</div></div></section>
+<section class="sc" data-s="35.45" data-e="42.0" data-tr="punch" data-label="03 · THE PROBLEM"><div class="bgn">05</div><div class="cam"><div class="vis">
+<div class="ic up" data-at="35.6" style="--d:150ms;left:48px;top:96px"><div class="ico">⛑</div><div class="il">YOUR CREW</div><div class="iv">STANDING AROUND</div><div class="zz">idle</div></div>
+<div class="ic up" data-at="37.25" style="--d:1800ms;left:330px;top:96px"><div class="ico"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="100%" height="100%">
+  
+  <g fill="#8a8a8a" stroke="none">
+    <!-- tracks -->
+    <rect x="34" y="142" width="108" height="28" rx="14"/>
+    <!-- counterweight + body -->
+    <rect x="34" y="110" width="88" height="30" rx="5"/>
+    <!-- cab -->
+    <path d="M54 110 L54 80 Q54 76 58 76 L90 76 Q94 76 96 80 L108 110 Z"/>
+  </g>
+  <!-- cab window -->
+  <path d="M62 104 L62 85 L86 85 L97 104 Z" fill="#1d1d1d"/>
+  <!-- track wheels -->
+  <g fill="#1d1d1d"><circle cx="50" cy="156" r="6"/><circle cx="88" cy="156" r="6"/><circle cx="126" cy="156" r="6"/></g>
+  <!-- boom, stick, cylinders -->
+  <g stroke="#8a8a8a" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M104 108 L134 50" stroke-width="12"/>
+    <path d="M134 50 L164 104" stroke-width="10"/>
+  </g>
+  <!-- bucket -->
+  <path d="M152 98 L186 94 L181 126 Q168 138 154 124 Z" fill="#8a8a8a"/>
+  <g fill="#8a8a8a"><path d="M156 126 L155 138 L163 130Z"/><path d="M166 131 L167 142 L174 132Z"/><path d="M176 128 L181 138 L184 124Z"/></g>
+</svg>
+</div><div class="il">YOUR MACHINES</div><div class="iv">PARKED</div><div class="zz">z z z</div></div>
+<div class="bub up" data-at="39.5" style="--d:4050ms;left:612px;top:120px"><div class="bh">HOME</div>Is next month okay?<span class="tm">21:47</span></div>
+<div class="bub2 pop" data-at="41.0" style="--d:5550ms;left:700px;top:240px">…</div>
+</div></div></section>
+<section class="sc" data-s="42.0" data-e="47.4" data-tr="slash" data-label="03 · THE PROBLEM"><div class="bgn">06</div><div class="cam"><div class="vis">
+<div class="road"></div>
+<div class="yard pop" data-at="42.1" style="--d:100ms;left:70px;top:150px"><div class="yh">YOUR YARD</div><div class="ico" style="width:90px;height:90px;opacity:.6"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="100%" height="100%">
+  
+  <g fill="#8a8a8a" stroke="none">
+    <!-- tracks -->
+    <rect x="34" y="142" width="108" height="28" rx="14"/>
+    <!-- counterweight + body -->
+    <rect x="34" y="110" width="88" height="30" rx="5"/>
+    <!-- cab -->
+    <path d="M54 110 L54 80 Q54 76 58 76 L90 76 Q94 76 96 80 L108 110 Z"/>
+  </g>
+  <!-- cab window -->
+  <path d="M62 104 L62 85 L86 85 L97 104 Z" fill="#1d1d1d"/>
+  <!-- track wheels -->
+  <g fill="#1d1d1d"><circle cx="50" cy="156" r="6"/><circle cx="88" cy="156" r="6"/><circle cx="126" cy="156" r="6"/></g>
+  <!-- boom, stick, cylinders -->
+  <g stroke="#8a8a8a" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M104 108 L134 50" stroke-width="12"/>
+    <path d="M134 50 L164 104" stroke-width="10"/>
+  </g>
+  <!-- bucket -->
+  <path d="M152 98 L186 94 L181 126 Q168 138 154 124 Z" fill="#8a8a8a"/>
+  <g fill="#8a8a8a"><path d="M156 126 L155 138 L163 130Z"/><path d="M166 131 L167 142 L174 132Z"/><path d="M176 128 L181 138 L184 124Z"/></g>
+</svg>
+</div></div>
+<div class="truck drive" data-at="43.3" style="--d:1300ms;"><div class="tbody">COMPETITOR</div><div class="tcab"></div><i style="left:18px"></i><i style="left:92px"></i><i style="left:150px"></i></div>
+<div class="h2 slam" data-at="45.55" style="--d:3550ms;left:430px;top:300px;font-size:34px">JOBS THAT COULD'VE<br>BEEN <span class="y">YOURS.</span></div>
+</div></div></section>
+<section class="sc" data-s="47.4" data-e="55.05" data-tr="slash" data-label="04 · THE PROMISE"><div class="bgn">07</div><div class="cam"><div class="vis">
+<div class="seal spin" data-at="47.5" style="--d:100ms;left:58px;top:92px"><div class="sealin">GUARANTEE<br><b>10</b>CALLS</div></div>
+<div class="big2 slam" data-at="48.88" style="--d:1480ms;left:380px;top:96px">10 BOOKED CALLS</div>
+<div class="big2 slam y" data-at="50.0" style="--d:2600ms;left:380px;top:160px">IN 90 DAYS.</div>
+<div class="stamp slam2" data-at="51.04" style="--d:3640ms;left:384px;top:232px;font-size:30px">OR YOU DON'T PAY</div>
+<div class="row2 up" data-at="52.24" style="--d:4840ms;left:384px;top:322px"><s>YOU DON'T LEARN MARKETING</s></div>
+<div class="row2 up y" data-at="53.64" style="--d:6240ms;left:384px;top:360px">→ YOU JUST TAKE THE CALLS.</div>
+</div></div></section>
+<section class="sc" data-s="55.05" data-e="57.9" data-tr="punch" data-label="05 · THE PLAN"><div class="bgn">08</div><div class="cam"><div class="vis">
+<div class="grey">
+<div class="tag2 pop" data-at="55.15" style="--d:100ms;left:48px;top:80px;font-size:18px">THE OLD WAY</div>
+<div class="phone up" data-at="55.3" style="--d:250ms;left:110px;top:120px"><div class="pscr"><div class="pt">Recent calls</div><div class="pz">0</div><div class="pn">new calls today</div></div></div>
+<div class="h2 slam" data-at="56.1" style="--d:1050ms;left:420px;top:150px">WAIT<br>FOR THE PHONE…</div>
+<div class="h2 slam" data-at="57.3" style="--d:2250ms;left:420px;top:280px;color:#777">&amp; HOPE.</div>
+</div>
+</div></div></section>
+<section class="sc" data-s="57.9" data-e="72.15" data-tr="slash" data-label="05 · THE PLAN"><div class="bgn">09</div><div class="cam"><div class="vis">
+<div class="h3 slam" data-at="58.0" style="--d:100ms;left:48px;top:72px">THE NEW WAY · <span class="y">3 STEPS</span></div>
+<div class="line grow2" data-at="59.9" style="--d:2000ms;left:60px;top:136px;width:840px"></div>
+<div class="step up" data-at="60.0" style="--d:2100ms;left:48px;top:112px"><div class="sn">1</div><div class="st">WEBSITE</div><div class="sd">built for the searches in your area</div><div class="simg" style="background-image:url(assets/site2.jpg)"></div></div>
+<div class="step up" data-at="63.6" style="--d:5700ms;left:338px;top:112px"><div class="sn">2</div><div class="st">GOOGLE</div><div class="sd">you show up when people look</div>
+  <div class="mres"><div class="mr top"><b>Your Company</b> · Excavation &amp; Site Work<span>★★★★★</span></div><div class="mr">Other contractor</div><div class="mr">Other contractor</div></div></div>
+<div class="step up" data-at="67.1" style="--d:9200ms;left:628px;top:112px"><div class="sn">3</div><div class="st">CALENDAR</div><div class="sd">customers book a call with you</div>
+  <div class="slots"><div class="slot">9:00</div><div class="slot pk pop" data-at="68.5" style="--d:10600ms;">10:30<em>BOOKED</em></div><div class="slot">2:00</div></div></div>
+<div class="badge slam2" data-at="70.4" style="--d:12500ms;left:360px;top:400px">LIVE IN 7 DAYS</div>
+</div></div></section>
+<section class="sc" data-s="72.15" data-e="81.6" data-tr="punch" data-label="06 · THE SEARCH"><div class="bgn">10</div><div class="cam"><div class="vis">
+<div class="h3 up" data-at="72.2" style="--d:50ms;left:48px;top:72px">THE SEARCH WE PROMISED:</div>
+<div class="sbar2 up" data-at="72.4" style="--d:250ms;left:130px;top:112px"><span class="mag"></span><span class="typ" data-at="73.75" style="--d:1600ms;" data-text="excavation near me" data-cps="14"></span><span class="caret"></span></div>
+<div class="res up" data-at="75.5" style="--d:3350ms;left:130px;top:190px"><div class="rr top"><div class="r1">#1 · YOUR COMPANY</div><div class="r2">Excavation, grading &amp; site work · Call now</div></div><div class="rr"><div class="r1">Another contractor</div><div class="r2">…</div></div><div class="rr"><div class="r1">Another contractor</div><div class="r2">…</div></div></div>
+<div class="tag pop wig" data-at="76.2" style="--d:4050ms;left:720px;top:200px;background:#FFCD11;color:#111111">EVERY SINGLE DAY</div>
+<div class="tag2 pop" data-at="77.4" style="--d:5250ms;left:740px;top:244px">IN YOUR CITY</div>
+<div class="tag2 pop wig" data-at="78.6" style="--d:6450ms;left:430px;top:370px;font-size:14px;border-color:#FFCD11;color:#FFCD11">NEXT: THE QUESTION EVERY OWNER ASKS →</div>
+</div></div></section>
+<section class="sc" data-s="81.6" data-e="90.4" data-tr="slash" data-label="07 · 90 DAYS FROM NOW"><div class="bgn">11</div><div class="cam"><div class="vis">
+<div class="h3 slam" data-at="81.9" style="--d:300ms;left:48px;top:72px">PICTURE <span class="y">90 DAYS</span> FROM NOW</div>
+<div class="phone up ringing" data-at="83.3" style="--d:1700ms;left:70px;top:118px"><div class="pscr call"><div class="pt">Incoming call</div><div class="pav">☎</div><div class="pn">New customer</div><div class="pbtn"><i></i><i class="g"></i></div></div></div>
+<div class="calw up" data-at="84.4" style="--d:2800ms;left:330px;top:118px"><div class="cd">MON</div><div class="cd">TUE</div><div class="cd">WED</div><div class="cd">THU</div><div class="cd">FRI</div><div class="job pop" data-at="84.7" style="--d:3100ms;left:6px;top:34px">Site prep</div><div class="job pop" data-at="84.88000000000001" style="--d:3280ms;left:90px;top:84px">Trenching</div><div class="job pop" data-at="85.06" style="--d:3460ms;left:174px;top:34px">Grading</div><div class="job pop" data-at="85.24000000000001" style="--d:3640ms;left:258px;top:134px">Foundation dig</div><div class="job pop" data-at="85.42" style="--d:3820ms;left:342px;top:84px">Driveway</div><div class="job pop" data-at="85.60000000000001" style="--d:4000ms;left:90px;top:134px">Septic</div><div class="job pop" data-at="85.78" style="--d:4180ms;left:258px;top:34px">Land clearing</div><div class="job pop" data-at="85.96000000000001" style="--d:4360ms;left:6px;top:134px">Demo</div></div>
+<div class="tag pop wig" data-at="86.2" style="--d:4600ms;left:345px;top:310px;background:#FFCD11;color:#111111">CREW: BUSY</div>
+<div class="h3 slam" data-at="88.25" style="--d:6650ms;left:520px;top:340px;font-size:26px">YOU PICK THE JOBS.</div>
+</div></div></section>
+<section class="sc" data-s="90.4" data-e="105.95" data-tr="slash" data-label="08 · QUESTIONS"><div class="bgn">12</div><div class="cam"><div class="vis">
+<div class="h3 slam" data-at="90.45" style="--d:50ms;left:48px;top:68px">THE QUESTIONS EVERY OWNER ASKS</div>
+<div class="fq up" data-at="90.5" style="--d:100ms;left:48px;top:110px"><div class="q">Q · Do I have to do anything?</div><div class="an wipe" data-at="93.84" style="--d:3440ms;">NO. We build it, we run it, you take the calls.</div></div><div class="fq up" data-at="97.36" style="--d:6960ms;left:488px;top:110px"><div class="q">Q · What if it doesn't work?</div><div class="an wipe" data-at="98.68" style="--d:8280ms;">You don't pay.</div></div><div class="fq up" data-at="99.6" style="--d:9200ms;left:48px;top:260px"><div class="q">Q · How fast?</div><div class="an wipe" data-at="100.64" style="--d:10240ms;">Live in 7 days.</div></div>
+</div></div></section>
+<section class="sc" data-s="105.95" data-e="110.35" data-tr="slash" data-label="09 · LIMITED SPOTS"><div class="bgn">13</div><div class="cam"><div class="vis">
+<div class="h3 slam" data-at="106.0" style="--d:50ms;left:48px;top:84px;font-size:34px">ONLY</div>
+<div class="only3 slam2" data-at="106.62" style="--d:670ms;left:40px;top:108px">3</div>
+<div class="h3 slam" data-at="106.88" style="--d:930ms;left:200px;top:160px;font-size:40px;line-height:1.02">NEW COMPANIES<br><span class="y">A MONTH.</span></div>
+<div class="capbox up" data-at="106.5" style="--d:550ms;left:600px;top:96px"><div class="cbh">THIS MONTH</div><div class="cap-row up" data-at="106.75" style="--d:800ms;"><span class="cn">SPOT 1</span><span class="cbar"><i class="grow2" data-at="106.9" style="--d:950ms;"></i></span><span class="cs">OPEN</span></div><div class="cap-row up" data-at="106.97" style="--d:1020ms;"><span class="cn">SPOT 2</span><span class="cbar"><i class="grow2" data-at="107.12" style="--d:1170ms;"></i></span><span class="cs">OPEN</span></div><div class="cap-row up" data-at="107.19" style="--d:1240ms;"><span class="cn">SPOT 3</span><span class="cbar"><i class="grow2" data-at="107.34" style="--d:1390ms;"></i></span><span class="cs">OPEN</span></div></div>
+<div class="why up" data-at="108.0" style="--d:2050ms;left:48px;top:330px">WHY? <b>WE BUILD EVERY SYSTEM OURSELVES.</b></div>
+<div class="uline grow2" data-at="108.6" style="--d:2650ms;left:48px;top:362px;width:560px"></div>
+</div></div></section>
+<section class="sc" data-s="110.35" data-e="119.6" data-tr="punch" data-label="09 · BOOK YOUR CALL"><div class="bgn">14</div><div class="cam"><div class="vis">
+<div class="tag pop" data-at="110.4" style="--d:50ms;left:48px;top:74px;background:#FFCD11;color:#111">FREE · 15 MINUTES</div>
+<div class="bigcta slam" data-at="110.42" style="--d:70ms;left:48px;top:104px">BOOK YOUR<br><span class="y">FREE CALL.</span></div>
+<div class="chks"><div class="chk sl" data-at="112.63" style="--d:2280ms;top:238px"><i class="pop" data-at="112.72999999999999" style="--d:2380ms;">✓</i><span>How many people search <span class="y">"excavation"</span> in your area</span></div><div class="chk sl" data-at="113.9" style="--d:3550ms;top:276px"><i class="pop" data-at="114.0" style="--d:3650ms;">✓</i><span>Your plan to <span class="y">10 booked calls</span> in 90 days</span></div><div class="chk sl" data-at="115.0" style="--d:4650ms;top:314px"><i class="pop" data-at="115.1" style="--d:4750ms;">✓</i><span>No pressure. <span class="y">15 minutes.</span></span></div></div>
+<div class="bk up" data-at="110.7" style="--d:350ms;left:600px;top:78px">
+  <div class="bkh"><div class="bkl"><img src="assets/logo_badge.png" style="width:100%;height:100%;display:block"></div><div><b>Free 15-min call</b><span>Heavy Acquisition · phone</span></div></div>
+  <div class="bkd"><div class="dd"><b>MON</b>8</div><div class="dd"><b>TUE</b>9</div><div class="dd on"><b>WED</b>10</div><div class="dd"><b>THU</b>11</div><div class="dd"><b>FRI</b>12</div></div>
+  <div class="bks"><div class="ts">9:00 AM</div><div class="ts pick">10:30 AM</div><div class="ts">2:00 PM</div><div class="ts">4:30 PM</div></div>
+  <div class="bkok pop" data-at="112.35" style="--d:2000ms;">✓ BOOKED</div>
+  <div class="cur"></div>
+</div>
+<div class="bb drop" data-at="115.95" style="--d:5600ms;left:48px;top:388px"><div class="bbi">BOOK BELOW</div><div class="bba">↓</div></div>
+</div></div></section>
+ <header><div class="logo"><img src="assets/logo_badge.png" style="width:100%;height:100%;display:block"></div><div class="brand"><span>HEAVY</span><b>ACQUISITION</b></div><div id="chap"></div></header>
+ <div class="topstripe"></div>
+ <div id="caps"><div class="cap" data-s="0.15" data-e="1.45"><span class="w hlw" data-t="0.15">Excavation</span> <span class="w" data-t="0.67">owners.</span></div><div class="cap" data-s="1.52" data-e="3.4"><span class="w hlw" data-t="1.52">10</span> <span class="w hlw" data-t="1.77">booked</span> <span class="w hlw" data-t="2.02">calls</span> <span class="w" data-t="2.27">in</span> <span class="w" data-t="2.52">90</span> <span class="w" data-t="2.77">days,</span></div><div class="cap" data-s="3.44" data-e="4.6"><span class="w" data-t="3.44">or</span> <span class="w" data-t="3.67">you</span> <span class="w hlw" data-t="3.90">don't</span> <span class="w hlw" data-t="4.14">pay.</span></div><div class="cap" data-s="4.92" data-e="6.36"><span class="w" data-t="4.92">And</span> <span class="w" data-t="5.08">at</span> <span class="w" data-t="5.25">the</span> <span class="w" data-t="5.41">end,</span> <span class="w" data-t="5.58">we'll</span> <span class="w" data-t="5.74">show</span> <span class="w" data-t="5.91">you</span></div><div class="cap" data-s="6.4" data-e="8.64"><span class="w" data-t="6.40">the</span> <span class="w hlw" data-t="6.66">one</span> <span class="w hlw" data-t="6.91">search</span> <span class="w" data-t="7.17">that</span> <span class="w" data-t="7.42">brings</span> <span class="w" data-t="7.68">the</span> <span class="w" data-t="7.94">jobs.</span></div><div class="cap" data-s="8.92" data-e="10.2"><span class="w" data-t="8.92">Before</span> <span class="w" data-t="9.18">we</span> <span class="w" data-t="9.43">promise</span> <span class="w" data-t="9.69">anything,</span></div><div class="cap" data-s="10.24" data-e="11.32"><span class="w" data-t="10.24">here's</span> <span class="w hlw" data-t="10.67">proof.</span></div><div class="cap" data-s="11.36" data-e="13.2"><span class="w" data-t="11.36">This</span> <span class="w" data-t="11.61">is</span> <span class="w" data-t="11.85">our</span> <span class="w" data-t="12.10">own</span> <span class="w" data-t="12.34">machinery</span> <span class="w" data-t="12.59">website,</span></div><div class="cap" data-s="13.28" data-e="14.46"><span class="w" data-t="13.28">straight</span> <span class="w" data-t="13.59">from</span> <span class="w hlw" data-t="13.91">Google.</span></div><div class="cap" data-s="14.52" data-e="16.4"><span class="w hlw" data-t="14.52">759</span> <span class="w" data-t="15.27">clicks.</span></div><div class="cap" data-s="16.44" data-e="18.95"><span class="w hlw" data-t="16.44">19,300</span> <span class="w" data-t="17.44">impressions.</span></div><div class="cap" data-s="19.04" data-e="21.44"><span class="w" data-t="19.04">Average</span> <span class="w" data-t="19.68">position:</span> <span class="w hlw" data-t="20.32">5.9</span></div><div class="cap" data-s="21.52" data-e="24.82"><span class="w" data-t="21.52">That</span> <span class="w" data-t="21.96">turned</span> <span class="w" data-t="22.40">into</span> <span class="w hlw" data-t="22.84">289</span> <span class="w" data-t="23.28">buyer</span> <span class="w" data-t="23.72">inquiries.</span></div><div class="cap" data-s="24.88" data-e="25.98"><span class="w" data-t="24.88">Even</span> <span class="w" data-t="25.06">a</span> <span class="w" data-t="25.23">request</span> <span class="w" data-t="25.41">for</span> <span class="w" data-t="25.58">a</span></div><div class="cap" data-s="26.04" data-e="27.78"><span class="w hlw" data-t="26.04">500-ton</span> <span class="w" data-t="26.74">excavator.</span></div><div class="cap" data-s="27.84" data-e="29.58"><span class="w" data-t="27.84">Now,</span> <span class="w" data-t="28.30">your</span> <span class="w" data-t="28.77">business.</span></div><div class="cap" data-s="29.64" data-e="30.86"><span class="w" data-t="29.64">Most</span> <span class="w" data-t="29.97">excavation</span> <span class="w" data-t="30.29">companies</span></div><div class="cap" data-s="30.88" data-e="32.26"><span class="w" data-t="30.88">live</span> <span class="w" data-t="31.10">on</span> <span class="w hlw" data-t="31.32">word</span> <span class="w hlw" data-t="31.54">of</span> <span class="w hlw" data-t="31.76">mouth.</span></div><div class="cap" data-s="32.32" data-e="33.26"><span class="w" data-t="32.32">Good</span> <span class="w" data-t="32.70">month.</span></div><div class="cap" data-s="33.32" data-e="34.18"><span class="w hlw" data-t="33.32">Slow</span> <span class="w" data-t="33.66">month.</span></div><div class="cap" data-s="34.2" data-e="35.5"><span class="w" data-t="34.20">You</span> <span class="w" data-t="34.46">never</span> <span class="w" data-t="34.72">really</span> <span class="w" data-t="34.98">know.</span></div><div class="cap" data-s="35.57" data-e="37.13"><span class="w" data-t="35.57">Your</span> <span class="w" data-t="35.82">crew</span> <span class="w" data-t="36.07">is</span> <span class="w hlw" data-t="36.32">standing</span> <span class="w hlw" data-t="36.57">around.</span></div><div class="cap" data-s="37.16" data-e="38.58"><span class="w" data-t="37.16">Your</span> <span class="w" data-t="37.44">machines</span> <span class="w" data-t="37.73">are</span> <span class="w hlw" data-t="38.01">parked.</span></div><div class="cap" data-s="38.6" data-e="40.44"><span class="w" data-t="38.60">And</span> <span class="w" data-t="38.89">at</span> <span class="w" data-t="39.19">home,</span> <span class="w" data-t="39.48">someone</span> <span class="w" data-t="39.78">asks:</span></div><div class="cap" data-s="40.48" data-e="41.92"><span class="w" data-t="40.48">is</span> <span class="w" data-t="40.77">next</span> <span class="w" data-t="41.06">month</span> <span class="w hlw" data-t="41.34">okay?</span></div><div class="cap" data-s="42.3" data-e="43.72"><span class="w" data-t="42.30">Meanwhile,</span> <span class="w" data-t="42.58">your</span> <span class="w hlw" data-t="42.87">competitor's</span> <span class="w" data-t="43.15">trucks</span></div><div class="cap" data-s="43.76" data-e="45.02"><span class="w" data-t="43.76">drive</span> <span class="w" data-t="44.01">past</span> <span class="w" data-t="44.26">your</span> <span class="w" data-t="44.52">yard,</span></div><div class="cap" data-s="45.04" data-e="47.4"><span class="w" data-t="45.04">on</span> <span class="w" data-t="45.23">the</span> <span class="w" data-t="45.42">way</span> <span class="w" data-t="45.61">to</span> <span class="w" data-t="45.80">jobs</span> <span class="w" data-t="45.98">that</span> <span class="w" data-t="46.17">could</span> <span class="w" data-t="46.36">have</span> <span class="w" data-t="46.55">been</span> <span class="w hlw" data-t="46.74">yours.</span></div><div class="cap" data-s="47.49" data-e="48.86"><span class="w" data-t="47.49">So</span> <span class="w" data-t="47.76">here's</span> <span class="w" data-t="48.04">our</span> <span class="w hlw" data-t="48.31">promise.</span></div><div class="cap" data-s="48.88" data-e="50.98"><span class="w hlw" data-t="48.88">10</span> <span class="w hlw" data-t="49.16">booked</span> <span class="w hlw" data-t="49.44">calls</span> <span class="w" data-t="49.72">in</span> <span class="w" data-t="50.00">90</span> <span class="w" data-t="50.28">days.</span></div><div class="cap" data-s="51.04" data-e="52.2"><span class="w" data-t="51.04">Or</span> <span class="w" data-t="51.27">you</span> <span class="w hlw" data-t="51.50">don't</span> <span class="w hlw" data-t="51.74">pay.</span></div><div class="cap" data-s="52.24" data-e="53.62"><span class="w" data-t="52.24">You</span> <span class="w" data-t="52.52">don't</span> <span class="w" data-t="52.79">learn</span> <span class="w" data-t="53.07">marketing.</span></div><div class="cap" data-s="53.64" data-e="55.06"><span class="w" data-t="53.64">You</span> <span class="w" data-t="53.87">just</span> <span class="w hlw" data-t="54.09">take</span> <span class="w hlw" data-t="54.32">the</span> <span class="w hlw" data-t="54.55">calls.</span></div><div class="cap" data-s="55.11" data-e="56.04"><span class="w" data-t="55.11">The</span> <span class="w" data-t="55.36">old</span> <span class="w" data-t="55.61">way:</span></div><div class="cap" data-s="56.08" data-e="57.88"><span class="w" data-t="56.08">wait</span> <span class="w" data-t="56.32">for</span> <span class="w" data-t="56.56">the</span> <span class="w" data-t="56.80">phone</span> <span class="w" data-t="57.04">and</span> <span class="w hlw" data-t="57.28">hope.</span></div><div class="cap" data-s="57.92" data-e="59.96"><span class="w" data-t="57.92">The</span> <span class="w" data-t="58.19">new</span> <span class="w" data-t="58.46">way,</span> <span class="w" data-t="58.74">in</span> <span class="w hlw" data-t="59.01">3</span> <span class="w hlw" data-t="59.28">steps.</span></div><div class="cap" data-s="60.0" data-e="61.55"><span class="w" data-t="60.00">One:</span> <span class="w" data-t="60.25">we</span> <span class="w" data-t="60.50">build</span> <span class="w" data-t="60.74">your</span> <span class="w hlw" data-t="60.99">website</span></div><div class="cap" data-s="61.56" data-e="63.56"><span class="w" data-t="61.56">for</span> <span class="w" data-t="61.83">the</span> <span class="w" data-t="62.09">searches</span> <span class="w" data-t="62.36">in</span> <span class="w" data-t="62.63">your</span> <span class="w" data-t="62.89">area.</span></div><div class="cap" data-s="63.6" data-e="65.08"><span class="w" data-t="63.60">Two:</span> <span class="w" data-t="63.84">we</span> <span class="w" data-t="64.07">set</span> <span class="w" data-t="64.31">up</span> <span class="w hlw" data-t="64.55">Google,</span></div><div class="cap" data-s="65.12" data-e="67.08"><span class="w" data-t="65.12">so</span> <span class="w" data-t="65.34">you</span> <span class="w" data-t="65.57">show</span> <span class="w" data-t="65.79">up</span> <span class="w" data-t="66.02">when</span> <span class="w" data-t="66.24">people</span> <span class="w" data-t="66.46">look.</span></div><div class="cap" data-s="67.12" data-e="68.9"><span class="w" data-t="67.12">Three:</span> <span class="w" data-t="67.40">customers</span> <span class="w hlw" data-t="67.69">book</span> <span class="w hlw" data-t="67.97">a</span> <span class="w hlw" data-t="68.26">call</span></div><div class="cap" data-s="69.0" data-e="70.38"><span class="w" data-t="69.00">straight</span> <span class="w" data-t="69.28">into</span> <span class="w" data-t="69.55">your</span> <span class="w" data-t="69.83">calendar.</span></div><div class="cap" data-s="70.4" data-e="72.12"><span class="w" data-t="70.40">Live</span> <span class="w" data-t="70.74">in</span> <span class="w hlw" data-t="71.09">7</span> <span class="w hlw" data-t="71.43">days.</span></div><div class="cap" data-s="72.2" data-e="73.72"><span class="w" data-t="72.20">And</span> <span class="w" data-t="72.44">that</span> <span class="w" data-t="72.69">search</span> <span class="w" data-t="72.93">we</span> <span class="w" data-t="73.17">promised?</span></div><div class="cap" data-s="73.75" data-e="75.45"><span class="w hlw" data-t="73.75">"Excavation</span> <span class="w hlw" data-t="74.20">near</span> <span class="w hlw" data-t="74.66">me."</span></div><div class="cap" data-s="75.52" data-e="77.32"><span class="w" data-t="75.52">People</span> <span class="w" data-t="75.76">type</span> <span class="w" data-t="76.00">it</span> <span class="w hlw" data-t="76.24">every</span> <span class="w hlw" data-t="76.48">single</span> <span class="w hlw" data-t="76.72">day,</span></div><div class="cap" data-s="77.36" data-e="78.52"><span class="w" data-t="77.36">in</span> <span class="w" data-t="77.67">your</span> <span class="w" data-t="77.98">city.</span></div><div class="cap" data-s="78.56" data-e="81.62"><span class="w" data-t="78.56">In</span> <span class="w" data-t="78.83">a</span> <span class="w" data-t="79.10">minute:</span> <span class="w" data-t="79.38">the</span> <span class="w" data-t="79.65">question</span> <span class="w" data-t="79.92">every</span> <span class="w" data-t="80.19">owner</span> <span class="w" data-t="80.46">asks</span> <span class="w" data-t="80.74">us.</span></div><div class="cap" data-s="81.87" data-e="83.32"><span class="w" data-t="81.87">Picture</span> <span class="w hlw" data-t="82.10">90</span> <span class="w hlw" data-t="82.33">days</span> <span class="w" data-t="82.57">from</span> <span class="w" data-t="82.80">now.</span></div><div class="cap" data-s="83.36" data-e="84.4"><span class="w" data-t="83.36">The</span> <span class="w" data-t="83.64">phone</span> <span class="w hlw" data-t="83.91">rings.</span></div><div class="cap" data-s="84.43" data-e="86.0"><span class="w" data-t="84.43">Your</span> <span class="w" data-t="84.64">calendar</span> <span class="w" data-t="84.85">has</span> <span class="w hlw" data-t="85.06">jobs</span> <span class="w" data-t="85.27">in</span> <span class="w" data-t="85.48">it.</span></div><div class="cap" data-s="86.03" data-e="87.32"><span class="w" data-t="86.03">The</span> <span class="w" data-t="86.29">crew</span> <span class="w" data-t="86.55">is</span> <span class="w hlw" data-t="86.80">busy.</span></div><div class="cap" data-s="87.33" data-e="88.22"><span class="w" data-t="87.33">And</span> <span class="w" data-t="87.57">for</span> <span class="w" data-t="87.80">once,</span></div><div class="cap" data-s="88.24" data-e="90.4"><span class="w hlw" data-t="88.24">you</span> <span class="w hlw" data-t="88.49">pick</span> <span class="w" data-t="88.73">the</span> <span class="w" data-t="88.98">jobs</span> <span class="w" data-t="89.23">you</span> <span class="w" data-t="89.47">actually</span> <span class="w" data-t="89.72">want.</span></div><div class="cap" data-s="90.48" data-e="92.34"><span class="w" data-t="90.48">The</span> <span class="w" data-t="90.78">question</span> <span class="w" data-t="91.08">every</span> <span class="w" data-t="91.37">owner</span> <span class="w" data-t="91.67">asks:</span></div><div class="cap" data-s="92.36" data-e="93.78"><span class="w" data-t="92.36">do</span> <span class="w" data-t="92.55">I</span> <span class="w" data-t="92.74">have</span> <span class="w" data-t="92.93">to</span> <span class="w" data-t="93.12">do</span> <span class="w hlw" data-t="93.31">anything?</span></div><div class="cap" data-s="93.84" data-e="94.38"><span class="w hlw" data-t="93.84">No.</span></div><div class="cap" data-s="94.4" data-e="96.06"><span class="w" data-t="94.40">We</span> <span class="w" data-t="94.62">build</span> <span class="w" data-t="94.84">it,</span> <span class="w" data-t="95.06">we</span> <span class="w" data-t="95.29">run</span> <span class="w" data-t="95.51">it,</span></div><div class="cap" data-s="96.08" data-e="97.3"><span class="w" data-t="96.08">you</span> <span class="w hlw" data-t="96.32">take</span> <span class="w hlw" data-t="96.57">the</span> <span class="w hlw" data-t="96.81">calls.</span></div><div class="cap" data-s="97.36" data-e="98.66"><span class="w" data-t="97.36">What</span> <span class="w" data-t="97.57">if</span> <span class="w" data-t="97.78">it</span> <span class="w" data-t="97.98">doesn't</span> <span class="w" data-t="98.19">work?</span></div><div class="cap" data-s="98.68" data-e="99.56"><span class="w" data-t="98.68">You</span> <span class="w hlw" data-t="98.91">don't</span> <span class="w hlw" data-t="99.15">pay.</span></div><div class="cap" data-s="99.6" data-e="100.62"><span class="w" data-t="99.60">How</span> <span class="w" data-t="100.01">fast?</span></div><div class="cap" data-s="100.64" data-e="102.2"><span class="w" data-t="100.64">Live</span> <span class="w" data-t="100.95">in</span> <span class="w hlw" data-t="101.26">7</span> <span class="w hlw" data-t="101.58">days.</span></div><div class="cap" data-s="102.24" data-e="103.16"><span class="w" data-t="102.24">And</span> <span class="w" data-t="102.49">the</span> <span class="w" data-t="102.73">price?</span></div><div class="cap" data-s="103.17" data-e="104.36"><span class="w" data-t="103.17">It</span> <span class="w" data-t="103.36">depends</span> <span class="w" data-t="103.55">on</span> <span class="w" data-t="103.74">your</span> <span class="w" data-t="103.93">area,</span></div><div class="cap" data-s="104.4" data-e="105.94"><span class="w" data-t="104.40">so</span> <span class="w" data-t="104.55">we</span> <span class="w" data-t="104.71">go</span> <span class="w" data-t="104.86">through</span> <span class="w" data-t="105.02">it</span> <span class="w" data-t="105.17">on</span> <span class="w" data-t="105.32">the</span> <span class="w" data-t="105.48">call.</span></div><div class="cap" data-s="106.0" data-e="107.98"><span class="w" data-t="106.00">We</span> <span class="w" data-t="106.20">only</span> <span class="w" data-t="106.40">take</span> <span class="w hlw" data-t="106.59">3</span> <span class="w hlw" data-t="106.79">new</span> <span class="w hlw" data-t="106.99">companies</span> <span class="w" data-t="107.19">a</span> <span class="w" data-t="107.39">month,</span></div><div class="cap" data-s="108.04" data-e="110.34"><span class="w" data-t="108.04">because</span> <span class="w" data-t="108.35">we</span> <span class="w" data-t="108.65">build</span> <span class="w" data-t="108.96">every</span> <span class="w" data-t="109.27">system</span> <span class="w" data-t="109.57">ourselves.</span></div><div class="cap" data-s="110.4" data-e="112.6"><span class="w" data-t="110.40">Book</span> <span class="w" data-t="110.69">your</span> <span class="w hlw" data-t="110.99">free</span> <span class="w hlw" data-t="111.28">15-minute</span> <span class="w hlw" data-t="111.57">call</span> <span class="w" data-t="111.87">below.</span></div><div class="cap" data-s="112.63" data-e="113.8"><span class="w" data-t="112.63">We'll</span> <span class="w" data-t="112.79">show</span> <span class="w" data-t="112.94">you</span> <span class="w" data-t="113.10">how</span> <span class="w" data-t="113.25">many</span> <span class="w" data-t="113.41">people</span></div><div class="cap" data-s="113.84" data-e="115.96"><span class="w" data-t="113.84">search</span> <span class="w" data-t="114.12">for</span> <span class="w hlw" data-t="114.41">excavation</span> <span class="w" data-t="114.69">in</span> <span class="w" data-t="114.97">your</span> <span class="w" data-t="115.25">area.</span></div><div class="cap" data-s="116.0" data-e="119.6"><span class="w hlw" data-t="116.00">Book</span> <span class="w hlw" data-t="117.44">below.</span></div></div>
+ <div id="prog"><i></i></div>
+ <div id="slash"><div class="s1"></div><div class="s2"></div></div>
+ <div id="flash"></div>
+</div>
+<script>window.END=119.6;const S=[...document.querySelectorAll('.sc')].map(el=>({el,s:+el.dataset.s,e:+el.dataset.e,tr:el.dataset.tr,label:el.dataset.label,
+  cam:el.querySelector('.cam'),vis:el.querySelector('.vis'),anims:[],cnt:[...el.querySelectorAll('.cnt')],typ:[...el.querySelectorAll('.typ')],
+  shake:[...el.querySelectorAll('.slam2')].map(x=>+x.dataset.at)}));
+const caps=[...document.querySelectorAll('.cap')].map(el=>({el,s:+el.dataset.s,e:+el.dataset.e,w:[...el.querySelectorAll('.w')].map(w=>({el:w,t:+w.dataset.t}))}));
+const slash=document.getElementById('slash'),s1=slash.querySelector('.s1'),s2=slash.querySelector('.s2'),flash=document.getElementById('flash');
+const chap=document.getElementById('chap'),prog=document.querySelector('#prog i');
+const easeOut=p=>1-Math.pow(1-p,3), cl=x=>Math.max(0,Math.min(1,x));
+const back=p=>{const c=1.7;return 1+(c+1)*Math.pow(p-1,3)+c*Math.pow(p-1,2)};
+window.ready=(async()=>{await document.fonts.ready;
+  for(const sc of S){sc.anims=sc.el.getAnimations({subtree:true});sc.anims.forEach(a=>a.pause());}})();
+function fmt(v,f){if(f==='comma')return Math.round(v).toLocaleString('en-US');if(f==='dec1')return v.toFixed(1);return String(Math.round(v));}
+window.render=function(t){
+  const TR=0.24;
+  S.forEach((sc,i)=>{
+    const on=t>=sc.s&&t<sc.e;
+    sc.el.style.opacity=on?1:0;
+    if(!on)return;
+    const lt=t-sc.s;
+    sc.anims.forEach(a=>{a.currentTime=lt*1000});
+    // camera push + punch-in transition
+    let sc0=1+0.05*cl(lt/(sc.e-sc.s));
+    if(sc.tr==='punch'&&lt<0.35){sc0*=1+0.22*(1-easeOut(lt/0.35));}
+    if(sc.tr==='slash'&&lt<0.3){sc0*=1+0.08*(1-easeOut(lt/0.3));}
+    // shake on stamps
+    let sx=0,sy=0;for(const at of sc.shake){const d=t-at-0.28;if(d>0&&d<0.45){const k=(1-d/0.45)*7;sx+=Math.sin(d*90)*k;sy+=Math.cos(d*70)*k;}}
+    sc.cam.style.transform=`translate(${sx}px,${sy}px) scale(${sc0})`;
+    sc.cnt.forEach(c=>{const at=+c.dataset.at,du=+(c.dataset.dur||1),fr=+(c.dataset.from||0),to=+c.dataset.to;
+      const p=easeOut(cl((t-at)/du));c.textContent=fmt(fr+(to-fr)*p,c.dataset.fmt);});
+    sc.typ.forEach(c=>{const at=+c.dataset.at,n=Math.floor(Math.max(0,t-at)*(+c.dataset.cps||12));c.textContent=c.dataset.text.slice(0,n);});
+    chap.textContent=sc.label;
+  });
+  // slash wipe across cuts
+  let so=-1;const W=960;
+  S.forEach((sc,i)=>{if(i&&sc.tr==='slash'){const d=t-sc.s;if(Math.abs(d)<TR){so=i;const p=(d+TR)/(2*TR);
+    const x=-1700+p*(W+1700+400); const dir=i%2?1:-1;
+    s1.style.left=(dir>0?x:W-x-1500)+'px';s2.style.left=(dir>0?x+1500:W-x-1590)+'px';}}});
+  slash.style.display=so<0?'none':'block';
+  // punch flash
+  let fo=0;S.forEach((sc,i)=>{if(i&&sc.tr==='punch'){const d=t-sc.s;if(d>=0&&d<0.18)fo=0.28*(1-d/0.18);}});
+  S.forEach(sc=>{for(const at of sc.shake){const d=t-at-0.28;if(d>=0&&d<0.15)fo=Math.max(fo,0.22*(1-d/0.15));}});
+  flash.style.opacity=fo;
+  // captions
+  caps.forEach(c=>{const on=t>=c.s&&t<c.e;c.el.style.opacity=on?1:0;if(!on)return;
+    c.w.forEach(w=>{const p=cl((t-w.t)/0.22);w.el.style.opacity=p>0?1:0;
+      w.el.style.transform=`translateY(${(1-p)*14}px) scale(${0.6+0.4*back(p)})`;});});
+  prog.style.width=(100*t/window.END)+'%';
+};
+</script></body></html>
