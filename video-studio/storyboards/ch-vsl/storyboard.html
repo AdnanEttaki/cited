@@ -1,0 +1,252 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><title>CH VSL Storyboard</title><style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#1a1a1a;font-family:Inter,sans-serif;width:3912px;padding:12px;display:grid;grid-template-columns:repeat(4,960px);gap:4px}
+.fr{position:relative;width:960px;height:540px;overflow:hidden;color:#1B1B1B;background:radial-gradient(120% 90% at 50% 40%,#F4F0E8 0%,#ECE6DA 70%,#E2DBCD 100%)}
+.fr::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.035) 0 1px,transparent 1px 36px),repeating-linear-gradient(90deg,rgba(0,0,0,.035) 0 1px,transparent 1px 36px)}
+.num{position:absolute;right:-10px;bottom:-90px;font:800 340px/1 Inter;letter-spacing:-.06em;color:rgba(60,45,25,.06);white-space:nowrap}
+header{position:absolute;left:40px;right:40px;top:30px;border-top:1px solid #1B1B1B;padding-top:8px;display:flex;justify-content:space-between;font:800 12px Inter;letter-spacing:.08em;text-transform:uppercase}
+header .rule{position:absolute;left:0;top:-3px;width:46px;height:5px;background:#1B1B1B}header em{font-style:normal}
+.vis{position:absolute;left:0;right:0;top:70px;height:320px}
+.cap{position:absolute;left:40px;right:40px;top:398px;font:800 36px/1.1 Inter;letter-spacing:-.035em}
+.cap .hl,.cap .hlo,.hero .hlo{color:#fff;background:#1B1B1B;padding:0 .12em;border-radius:.08em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.cap .hlo,.hero .hlo{background:#D8541E}
+.scrub{position:absolute;left:0;right:0;top:494px;height:40px;font:700 10px Inter;color:#6D665B}
+.scrub .line{position:absolute;left:40px;right:40px;top:0;height:2px;background:#bdb5a7}
+.scrub .prog{position:absolute;left:40px;top:-1px;height:4px;background:#D8541E}
+.scrub .knob{position:absolute;top:-7px;width:16px;height:16px;border-radius:50%;background:#1B1B1B;box-shadow:0 3px 6px rgba(0,0,0,.3)}
+.chs{position:absolute;left:40px;right:40px;top:12px;display:flex;justify-content:space-between;letter-spacing:.12em}
+.chs .on{color:#D8541E}.chs .done{color:#1B1B1B}
+.scrub small{position:absolute;top:28px;font:500 9px Inter}.scrub .l{left:40px}.scrub .r{right:40px}
+.row{position:absolute}
+.bar{position:relative;border-radius:7px;display:flex;align-items:center;padding:0 18px 0 60px;color:#fff;
+ background:linear-gradient(180deg,color-mix(in srgb,var(--c),#fff 22%) 0%,var(--c) 45%,color-mix(in srgb,var(--c),#000 18%) 100%);
+ box-shadow:inset 0 2px 0 rgba(255,255,255,.35),0 8px 0 color-mix(in srgb,var(--c),#000 40%),0 22px 30px rgba(50,30,10,.28)}
+.big{font:800 30px Inter;letter-spacing:-.02em;white-space:nowrap}.big2{font:800 24px Inter;letter-spacing:-.02em;white-space:nowrap}
+.chk{width:36px;height:36px;border-radius:50%;background:#fff;color:#1B1B1B;display:grid;place-items:center;font:900 19px Inter;margin-right:14px;flex:none}
+.lbl{position:absolute;left:60px;font:800 12px Inter;letter-spacing:.12em}
+.badge{position:absolute;min-width:56px;height:56px;padding:0 12px;border-radius:28px;background:#D9257E;color:#fff;font:800 28px Inter;display:grid;place-items:center;box-shadow:0 5px 0 #8a1450,0 14px 24px rgba(0,0,0,.3);border:3px solid #fff}
+.tag{position:absolute;padding:7px 13px 7px 21px;border-radius:6px;color:#fff;font:800 16px Inter;white-space:nowrap;box-shadow:0 4px 0 rgba(0,0,0,.25),0 12px 20px rgba(0,0,0,.2)}
+.tag::before{content:"";position:absolute;left:8px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:#F4F0E8}
+.card{position:absolute;background:#FBFAF6;border-radius:16px;padding:18px;box-shadow:0 2px 0 #d8d1c3,0 24px 40px rgba(70,50,20,.22)}
+.photo{position:absolute;left:40px;right:40px;top:0;height:300px;border-radius:14px;overflow:hidden;box-shadow:0 20px 40px rgba(0,0,0,.25)}
+.photo .pimg{width:100%;height:100%;object-fit:cover;object-position:center 40%;display:block}.photo::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,0) 60%);z-index:1}.photo .mt{width:100%;height:100%;display:block}.photo.sm{right:auto;width:440px}.photo.dim::after{content:"";position:absolute;inset:0;background:rgba(27,27,27,.45)}
+.photo .pl{position:absolute;left:12px;bottom:10px;background:rgba(0,0,0,.6);color:#fff;font:700 11px Inter;letter-spacing:.06em;padding:5px 9px;border-radius:5px}
+.hero{position:absolute;left:70px;right:70px;top:46px;text-align:center;color:#fff;font:900 44px/1.08 Inter;letter-spacing:-.035em;text-shadow:0 3px 14px rgba(0,0,0,.45)}
+.hero .hlo{display:inline-block;margin-top:8px;padding:2px 14px;text-shadow:none}
+.key{position:absolute;height:150px;border-radius:24px;display:grid;place-items:center;color:#fff;font:900 76px Inter;letter-spacing:-.02em;
+ background:linear-gradient(180deg,#E8703C,#D8541E 50%,#B9441A);box-shadow:inset 0 3px 0 rgba(255,255,255,.4),0 14px 0 #7f2e0d,0 36px 46px rgba(0,0,0,.3)}
+.sub{position:absolute;left:0;right:0;top:250px;text-align:center;color:#fff;font:700 18px Inter}
+.stamp{position:absolute;padding:8px 20px;border:6px solid #D8541E;color:#D8541E;font:900 30px/1.1 Inter;letter-spacing:.04em;border-radius:12px;transform:rotate(-10deg);background:rgba(244,240,232,.7);text-align:center}
+.srch{position:absolute;height:58px;border-radius:29px;background:#fff;border:1px solid #d6cfc1;display:flex;align-items:center;gap:14px;padding:0 20px;font:600 22px Inter;box-shadow:0 8px 0 #d0c8b8,0 20px 30px rgba(0,0,0,.15)}
+.srch .g{font:900 24px Inter;font-style:normal;color:#4285F4}.srch em{margin-left:auto;font-style:normal;color:#9A9286}
+.srch .cur{width:2px;height:26px;background:#1B1B1B;margin-left:-10px}.blur{filter:blur(5px);color:#555}
+.qm{position:absolute;width:120px;height:120px;border-radius:50%;background:#F2A33A;color:#fff;font:900 84px/120px Inter;text-align:center;box-shadow:0 8px 0 #a86a16,0 24px 34px rgba(0,0,0,.25);transform:rotate(10deg)}
+.lt{display:flex;gap:14px;align-items:center}.lt i{width:52px;height:52px;border-radius:12px;background:#D8541E;color:#fff;font:900 28px/52px Inter;font-style:normal;text-align:center}
+.lt b{display:block;font:900 30px Inter;letter-spacing:-.02em}.lt span{font:600 15px Inter;color:#7d766a}
+.pin{position:absolute;width:40px;height:40px;border-radius:50% 50% 50% 0;background:#D8541E;transform:rotate(-45deg);box-shadow:0 6px 12px rgba(0,0,0,.3)}
+.pin b{position:absolute;left:40px;top:-14px;transform:rotate(45deg);transform-origin:left;background:#1B1B1B;color:#fff;font:800 13px Inter;padding:4px 8px;border-radius:4px;white-space:nowrap}
+.pin.sm{width:26px;height:26px}.pin.sm b{left:26px;top:-12px;font-size:11px}
+.map{position:absolute;left:540px;top:20px;width:380px;height:290px;border-radius:16px;background:linear-gradient(135deg,#E3EADF,#D5DFD0);box-shadow:inset 0 0 0 1px #c8cfc0,0 16px 30px rgba(0,0,0,.15)}
+.map::after{content:"";position:absolute;left:200px;top:0;width:22px;height:290px;background:#8EC3DC;transform:skewX(-12deg);opacity:.8}
+.shot b{display:block;font:800 16px Inter}.shot span{display:block;font:600 12px Inter;color:#7d766a;margin:4px 0 12px}
+.shot i{display:block;height:10px;border-radius:5px;background:linear-gradient(90deg,#4285F4 60%,#ddd 60%);margin-top:8px}.shot i:nth-child(4){width:80%}.shot i:nth-child(5){width:55%}
+.chart{position:absolute;top:0;height:300px}
+.col{position:absolute;bottom:34px;width:58px;border-radius:6px 6px 2px 2px;background:linear-gradient(90deg,color-mix(in srgb,var(--c),#fff 15%),var(--c));box-shadow:6px 0 0 color-mix(in srgb,var(--c),#000 40%),0 16px 22px rgba(0,0,0,.2)}
+.col span{position:absolute;bottom:-30px;left:0;right:0;text-align:center;font:800 13px Inter;color:#1B1B1B;letter-spacing:.08em}
+.base{position:absolute;left:30px;right:-20px;bottom:26px;height:8px;border-radius:4px;background:#1B1B1B}
+.res b{display:block;font:900 24px Inter;margin-bottom:8px}.res span{display:block;font:600 15px Inter;color:#5d564b;margin-top:4px}
+.res .no{color:#D9257E;font-weight:800}.res .yes{color:#1E9E95;font-weight:800}
+.arrow{position:absolute;font:900 70px Inter;color:#D8541E}
+.hy{position:absolute;width:280px;height:300px;border-radius:36px;background:#0b0b0b;padding:8px;box-shadow:inset 0 0 0 2px #2b2b2b,0 30px 50px rgba(50,30,10,.35),0 6px 0 #1a1a1a}
+.hs{width:100%;height:100%;border-radius:29px;overflow:hidden;background:linear-gradient(180deg,#2c3e50,#1b2631);color:#fff;padding:0 12px}
+.hsb{height:28px;display:flex;align-items:center;font:700 11px Inter;position:relative}.hsb .isl{position:absolute;left:50%;top:6px;width:70px;height:18px;margin-left:-35px;border-radius:10px;background:#000}
+.clk{font:800 22px Inter;text-align:center;margin:6px 0 10px;letter-spacing:-.02em}
+.nt{display:flex;gap:10px;align-items:flex-start;background:rgba(255,255,255,.14);border-radius:14px;padding:10px;margin-bottom:8px;backdrop-filter:blur(6px)}
+.nt i{width:26px;height:26px;border-radius:7px;flex:none}.nt b{display:block;font:800 13px Inter}.nt span{display:block;font:500 12px/1.3 Inter;color:#dfe6ec}
+.nt.hln{box-shadow:0 0 0 2.5px #F2A33A,0 0 22px rgba(242,163,58,.55)}
+.stars{position:absolute;left:470px;top:70px;font:900 74px Inter;color:#F2A33A;letter-spacing:4px;text-shadow:0 6px 0 #a86a16,0 18px 26px rgba(0,0,0,.2)}
+.cw{position:absolute;background:#FBFAF6;border-radius:18px;overflow:hidden;box-shadow:0 2px 0 #d8d1c3,0 24px 40px rgba(70,50,20,.25)}
+.cwh{background:#1B1B1B;color:#fff;padding:10px 14px;display:flex;align-items:center;gap:10px}.cwh i{width:26px;height:26px;border-radius:50%;background:#1E9E95}
+.cwh b{font:800 13px Inter}.cwh small{margin-left:auto;font:600 10px Inter;color:#9fe0d9}
+.cm{display:flex;padding:5px 12px}.cm.in{justify-content:flex-end}
+.cm p{max-width:80%;padding:8px 12px;border-radius:14px;font:600 13px/1.3 Inter}.cm.in p{background:#E5DFD3}.cm.bot p{background:#1E9E95;color:#fff}
+.cwi{margin:8px 12px 12px;padding:9px 14px;border-radius:18px;border:1px solid #d6cfc1;font:500 12px Inter;color:#9A9286;display:flex}.cwi b{margin-left:auto;color:#1B1B1B}
+.cal .calh{background:#D8541E;color:#fff;font:800 13px Inter;letter-spacing:.12em;padding:10px 16px;border-radius:10px 10px 0 0;margin:-18px -18px 0}
+.cal .calb{padding:18px 4px 6px}.cal b{display:block;font:800 56px Inter;letter-spacing:-.05em}.cal span{font:600 14px Inter;color:#7d766a}
+.q{font:700 30px/1.2 Inter;letter-spacing:-.02em;text-align:center;padding:16px}.q b{color:#D8541E;font-weight:900}.q.sm{font-size:36px}
+.slot{position:absolute;top:40px;width:140px;height:190px;border-radius:14px;background:#FBFAF6;box-shadow:0 6px 0 #d0c8b8,0 20px 30px rgba(0,0,0,.18);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.me{position:absolute;filter:drop-shadow(0 18px 24px rgba(50,30,10,.35));-webkit-mask-image:linear-gradient(180deg,#000 72%,transparent 99%),linear-gradient(90deg,transparent 0,#000 9%);-webkit-mask-composite:source-in;mask-composite:intersect}
+.big3{font:800 18px Inter;letter-spacing:-.01em;white-space:nowrap}
+.lap{position:absolute;left:90px;top:0;width:520px}.lscr{height:300px;border-radius:14px 14px 0 0;background:#111;padding:10px;box-shadow:0 20px 40px rgba(0,0,0,.25)}
+.lbase{height:16px;margin:0 -30px;border-radius:0 0 14px 14px;background:linear-gradient(#cfc8bb,#9a9286)}
+.mph{position:absolute;left:640px;top:30px;width:150px;height:290px;border-radius:24px;background:#0b0b0b;padding:6px;box-shadow:0 20px 40px rgba(0,0,0,.3);transform:rotate(4deg)}
+.mscr{width:100%;height:100%;border-radius:19px;overflow:hidden}.mscr .site{font-size:7px}.mscr .snav span,.mscr .snav em,.mscr .shero p{display:none}.mscr .shero h3{font-size:17px}.mscr .sbtn{flex-direction:column}
+.site{width:100%;height:100%;border-radius:6px;overflow:hidden;background:#FBFAF6;display:flex;flex-direction:column}
+.snav{display:flex;gap:12px;align-items:center;padding:8px 12px;background:#1B1B1B;color:#fff;font:700 10px Inter}.snav b{font-weight:900;letter-spacing:.06em}.snav em{margin-left:auto;font-style:normal;color:#F2A33A}
+.shero{flex:1;padding:16px;background:linear-gradient(120deg,rgba(27,27,27,.85),rgba(27,27,27,.35)),linear-gradient(135deg,#6b7c8a,#b5a58a);color:#fff}
+.shero h3{font:900 34px/1 Inter;letter-spacing:-.03em}.shero p{font:500 12px Inter;margin:8px 0 12px;color:#e8e2d6}
+.sbtn{display:flex;gap:8px}.sbtn u{text-decoration:none;font:800 11px Inter;padding:7px 10px;border-radius:6px;background:#fff;color:#1B1B1B}.sbtn u.o{background:#D8541E;color:#fff}
+.srev{padding:8px 12px;font:900 13px Inter;color:#F2A33A}.srev span{color:#7d766a;font-weight:600}
+.botb{position:absolute;left:470px;top:210px;background:#1E9E95;color:#fff;font:700 13px Inter;padding:9px 13px;border-radius:14px 14px 4px 14px;box-shadow:0 10px 20px rgba(0,0,0,.2)}
+.gp small{font:800 12px Inter;letter-spacing:.12em;color:#7d766a}.gp small.o{color:#D8541E}.gp b{display:block;font:900 26px Inter;margin:6px 0}.gp span{font:600 14px Inter;color:#5d564b}
+.gb{display:flex;gap:8px;margin-top:14px}.gb u{text-decoration:none;font:800 12px Inter;padding:8px 10px;border-radius:18px;border:2px solid #cfc8bb;color:#5d564b}
+.gb u.off{border-style:dashed;color:#b9b1a3;text-decoration:line-through}.gb u.on{border-color:#1E9E95;background:#1E9E95;color:#fff}
+.gu b{display:block;font:900 38px Inter;letter-spacing:-.03em;margin-bottom:8px}.gu span{font:700 17px/1.3 Inter}
+.slot .sv{font:700 13px Inter;color:#7d766a}
+.slot small{font:800 12px Inter;letter-spacing:.12em;color:#8a8275}.slot b{font:800 60px Inter;letter-spacing:-.03em}
+.slot em{font:800 12px Inter;font-style:normal;background:#1E9E95;color:#fff;padding:3px 8px;border-radius:4px;text-transform:uppercase;letter-spacing:.1em}
+</style></head><body><section class="fr">
+<div class="num">?</div>
+<header><div class="rule"></div><span>Betriebe im Rheintal</span><em>0:00</em></header>
+<div class="vis"><div class="photo"><img class="pimg" src="assets/stgallen_winter.jpg"></div><div class="hero">SIND FEHLENDE AUFTRÄGE DAS, WAS<br><span class="hlo">IHREN BETRIEB BREMST?</span></div></div>
+<div class="cap">Sind fehlende Aufträge das, was <span class="hlo">Ihren Betrieb bremst?</span></div>
+<div class="scrub"><div class="line"></div><div class="prog" style="width:0.0px"></div><div class="knob" style="left:32.0px"></div>
+<div class="chs"><span class="on">HOOK</span><span class="">BEWEIS</span><span class="">PROBLEM</span><span class="">SYSTEM</span><span class="">FRAGEN</span><span class="">TERMIN</span></div><small class="r">Szene 1 / 22</small></div>
+</section><section class="fr">
+<div class="num">0</div>
+<header><div class="rule"></div><span>Das Angebot</span><em>0:04</em></header>
+<div class="vis"><div class="key" style="left:60px;top:50px;width:440px;font-size:56px;line-height:1;text-align:center">GRATIS<br>WEBSITE</div><div class="stamp" style="left:560px;top:100px">IN 7 TAGEN<br>FERTIG</div><div class="tag " style="left:110px;top:250px;background:#1E9E95;transform:rotate(-4deg)">gehört Ihnen</div><div class="tag " style="left:560px;top:250px;background:#1B1B1B;transform:rotate(3deg)">unverbindlich</div></div>
+<div class="cap">Ihre neue Website – <span class="hl">gratis.</span> In <span class="hlo">7 Tagen</span> fertig.</div>
+<div class="scrub"><div class="line"></div><div class="prog" style="width:41.9047619047619px"></div><div class="knob" style="left:73.9047619047619px"></div>
+<div class="chs"><span class="on">HOOK</span><span class="">BEWEIS</span><span class="">PROBLEM</span><span class="">SYSTEM</span><span class="">FRAGEN</span><span class="">TERMIN</span></div><small class="r">Szene 2 / 22</small></div>
+</section><section class="fr">
+<div class="num">1</div>
+<header><div class="rule"></div><span>Loop 1 · offen</span><em>0:08</em></header>
+<div class="vis"><div class="srch" style="left:210px;top:90px;width:540px"><i class="g">G</i><span class="blur">&#9608;&#9608;&#9608;&#9608;&#9608; in der &#9608;&#9608;&#9608;&#9608;</span><b class="cur"></b><em>&#9906;</em></div><div class="qm" style="left:770px;top:40px">?</div><div class="tag " style="left:300px;top:190px;background:#D8541E;transform:rotate(-3deg)">am Ende des Videos</div></div>
+<div class="cap">Am Ende: <span class="hl">die eine Google-Suche,</span> die im Rheintal Aufträge bringt.</div>
+<div class="scrub"><div class="line"></div><div class="prog" style="width:83.80952380952381px"></div><div class="knob" style="left:115.80952380952381px"></div>
+<div class="chs"><span class="on">HOOK</span><span class="">BEWEIS</span><span class="">PROBLEM</span><span class="">SYSTEM</span><span class="">FRAGEN</span><span class="">TERMIN</span></div><small class="r">Szene 3 / 22</small></div>
+</section><section class="fr">
+<div class="num">289</div>
+<header><div class="rule"></div><span>Beweis · eigener Maschinenbetrieb</span><em>Google Search Console</em></header>
+<div class="vis"><div class="lbl" style="top:14px">KLICKS AUS GOOGLE</div><div class="row" style="top:36px;left:-20px"><div class="bar" style="width:430px;height:56px;--c:#1B1B1B"><span class=big data-count>759</span></div></div><div class="lbl" style="top:106px">MAL GESEHEN</div><div class="row" style="top:128px;left:-20px"><div class="bar" style="width:620px;height:56px;--c:#1E9E95"><span class=big data-count>19'300</span></div></div><div class="lbl" style="top:198px">ANFRAGEN VON KÄUFERN</div><div class="row" style="top:220px;left:-20px"><div class="bar" style="width:520px;height:56px;--c:#D8541E"><span class=big data-count>289</span></div></div><div class="card" style="left:660px;top:40px;width:250px;transform:rotate(4deg);"><div class="shot"><b>Search Console</b><span>Ø Position 5.9 · CTR 3.9%</span><i></i><i></i><i></i></div></div><div class="tag " style="left:700px;top:250px;background:#1B1B1B;transform:rotate(-5deg)">echte Daten</div></div>
+<div class="cap">Unser eigener Maschinenbetrieb: <span class="hlo">289 Anfragen</span> über Google.</div>
+<div class="scrub"><div class="line"></div><div class="prog" style="width:125.71428571428572px"></div><div class="knob" style="left:157.71428571428572px"></div>
+<div class="chs"><span class="done">HOOK</span><span class="on">BEWEIS</span><span class="">PROBLEM</span><span class="">SYSTEM</span><span class="">FRAGEN</span><span class="">TERMIN</span></div><small class="r">Szene 4 / 22</small></div>
+</section><section class="fr">
+<div class="num">~</div>
+<header><div class="rule"></div><span>Mund-zu-Mund</span><em>0:30</em></header>
+<div class="vis"><div class="chart" style="left:60px;width:560px"><div class="col" style="left:60px;height:182.0px;--c:#1B1B1B"><span>JAN</span></div><div class="col" style="left:148px;height:78.0px;--c:#D9257E"><span>FEB</span></div><div class="col" style="left:236px;height:208.0px;--c:#1B1B1B"><span>MÄR</span></div><div class="col" style="left:324px;height:65.0px;--c:#D9257E"><span>APR</span></div><div class="col" style="left:412px;height:156.0px;--c:#1B1B1B"><span>MAI</span></div><div class="col" style="left:500px;height:52.0px;--c:#D9257E"><span>JUN</span></div><div class="base"></div></div><div class="tag " style="left:640px;top:80px;background:#1B1B1B;transform:rotate(-4deg)">guter Monat</div><div class="tag " style="left:660px;top:160px;background:#D9257E;transform:rotate(3deg)">ruhiger Monat</div><div class="tag " style="left:820px;top:230px;background:#F2A33A;transform:rotate(8deg)">?</div></div>
+<div class="cap">Mund-zu-Mund funktioniert – <span class="hl">bis es ruhiger wird.</span></div>
+<div class="scrub"><div class="line"></div><div class="prog" style="width:167.61904761904762px"></div><div class="knob" style="left:199.61904761904762px"></div>
+<div class="chs"><span class="done">HOOK</span><span class="done">BEWEIS</span><span class="on">PROBLEM</span><span class="">SYSTEM</span><span class="">FRAGEN</span><span class="">TERMIN</span></div><small class="l">Beispielwerte</small><small class="r">Szene 5 / 22</small></div>
+</section><section class="fr">
+<div class="num">2</div>
+<header><div class="rule"></div><span>Ein Kunde sucht Sie</span><em>0:36</em></header>
+<div class="vis"><div class="card" style="left:80px;top:50px;width:330px;transform:rotate(-3deg);"><div class="res"><b>Ihr Betrieb</b><span class="no">Keine Website</span><span>★★☆☆☆ · 2 Bewertungen</span></div></div><div class="card" style="left:520px;top:90px;width:340px;transform:rotate(3deg);"><div class="res"><b>Die Konkurrenz</b><span class="yes">Website · Anfrage-Button</span><span>★★★★★ · viele Bewertungen</span></div></div><div class="arrow" style="left:420px;top:150px">&#10230;</div><div class="tag " style="left:440px;top:230px;background:#D8541E;transform:rotate(-6deg)">Klick</div></div>
+<div class="cap">Er klickt weiter – <span class="hlo">zur Konkurrenz.</span></div>
+<div class="scrub"><div class="line"></div><div class="prog" style="width:209.52380952380952px"></div><div class="knob" style="left:241.52380952380952px"></div>
+<div class="chs"><span class="done">HOOK</span><span class="done">BEWEIS</span><span class="on">PROBLEM</span><span class="">SYSTEM</span><span class="">FRAGEN</span><span class="">TERMIN</span></div><small class="l">Beispiel</small><small class="r">Szene 6 / 22</small></div>
+</section><section class="fr">
+<div class="num">3</div>
+<header><div class="rule"></div><span>Auf der Baustelle</span><em>0:42</em></header>
+<div class="vis"><div class="hy" style="left:330px;top:-6px;transform:rotate(-3deg)"><div class="hs"><div class="hsb"><b>9:41</b><span class="isl"></span></div><div class="clk">Heute</div><div class="nt hln" style="--i:0"><i style="background:#D9257E"></i><div><b>Verpasster Anruf</b><span>079 ••• •• •• · vor 2 Min.</span></div></div><div class="nt" style="--i:1"><i style="background:#D9257E"></i><div><b>Verpasster Anruf</b><span>078 ••• •• •• · vor 1 Std.</span></div></div><div class="nt" style="--i:2"><i style="background:#D9257E"></i><div><b>Verpasster Anruf</b><span>071 ••• •• •• · gestern</span></div></div></div></div><div class="badge" style="left:600px;top:10px">3</div><div class="tag " style="left:620px;top:260px;background:#1B1B1B;transform:rotate(4deg)">ruft den Nächsten an</div></div>
+<div class="cap">Auf der Baustelle? <span class="hl">Dann ist der Auftrag weg.</span></div>
+<div class="scrub"><div class="line"></div><div class="prog" style="width:251.42857142857144px"></div><div class="knob" style="left:283.42857142857144px"></div>
+<div class="chs"><span class="done">HOOK</span><span class="done">BEWEIS</span><span class="on">PROBLEM</span><span class="">SYSTEM</span><span class="">FRAGEN</span><span class="">TERMIN</span></div><small class="l">Beispiel</small><small class="r">Szene 7 / 22</small></div>
+</section><section class="fr">
+<div class="num">0</div>
+<header><div class="rule"></div><span>Ehrlich gesagt</span><em>0:50</em></header>
+<div class="vis"><div class="card" style="left:70px;top:40px;width:340px;transform:rotate(-3deg);filter:grayscale(1);opacity:.85"><div class="gp"><small>NUR WEBSITE</small><b>Ihr Betrieb</b><span>schöne Seite · aber keiner ruft an</span><div class="gb"><u class="off">0 Anrufe</u><u class="off">0 Anfragen</u></div></div></div><div class="arrow" style="left:430px;top:120px">&#10230;</div><div class="key" style="left:540px;top:70px;width:360px;font-size:40px;line-height:1.05;text-align:center">RHEINTALER<br>AUFTRAGS-<br>SYSTEM</div><div class="tag " style="left:90px;top:260px;background:#D9257E;transform:rotate(-3deg)">Website allein reicht nicht</div></div>
+<div class="cap">Eine Website allein <span class="hl">bringt noch keine Anrufe.</span></div>
+<div class="scrub"><div class="line"></div><div class="prog" style="width:293.3333333333333px"></div><div class="knob" style="left:325.3333333333333px"></div>
+<div class="chs"><span class="done">HOOK</span><span class="done">BEWEIS</span><span class="done">PROBLEM</span><span class="on">SYSTEM</span><span class="">FRAGEN</span><span class="">TERMIN</span></div><small class="r">Szene 8 / 22</small></div>
+</section><section class="fr">
+<div class="num">3</div>
+<header><div class="rule"></div><span>Der neue Weg · Loop 2 offen</span><em>0:56</em></header>
+<div class="vis"><div class="row" style="top:24px;left:60px"><div class="bar" style="width:560px;height:70px;--c:#D9257E"><span class=chk>1</span><span class=big2>Kein Anruf geht mehr verloren</span></div></div><div class="row" style="top:120px;left:100px"><div class="bar" style="width:560px;height:70px;--c:#D8541E"><span class=chk>2</span><span class=big2>Google findet Sie</span></div></div><div class="row" style="top:216px;left:140px"><div class="bar" style="width:560px;height:70px;--c:#1B1B1B"><span class=chk>3</span><span class=big2>Jede Anfrage aufs Handy</span></div></div><div class="tag " style="left:640px;top:150px;background:#F2A33A;transform:rotate(4deg)">gleich: die Frage, die jeder stellt</div><div class="qm" style="left:830px;top:20px;font-size:90px">?</div></div>
+<div class="cap">Gleich: die Frage, die <span class="hl">jeder</span> stellt. Zuerst: <span class="hlo">3 Schritte.</span></div>
+<div class="scrub"><div class="line"></div><div class="prog" style="width:335.23809523809524px"></div><div class="knob" style="left:367.23809523809524px"></div>
+<div class="chs"><span class="done">HOOK</span><span class="done">BEWEIS</span><span class="done">PROBLEM</span><span class="on">SYSTEM</span><span class="">FRAGEN</span><span class="">TERMIN</span></div><small class="r">Szene 9 / 22</small></div>
+</section><section class="fr">
+<div class="num">1</div>
+<header><div class="rule"></div><span>Schritt 1 · ab Tag 1</span><em>0:56</em></header>
+<div class="vis"><div class="hy" style="left:130px;top:-6px;transform:rotate(-3deg)"><div class="hs"><div class="hsb"><b>9:41</b><span class="isl"></span></div><div class="clk">Heute</div><div class="nt" style="--i:0"><i style="background:#D9257E"></i><div><b>Verpasster Anruf</b><span>079 ••• •• •• · gerade eben</span></div></div><div class="nt hln" style="--i:1"><i style="background:#1E9E95"></i><div><b>SMS automatisch gesendet</b><span>«Danke für Ihren Anruf! Wir sind gerade bei der Arbeit und rufen Sie heute noch zurück.»</span></div></div></div></div><div class="stamp" style="left:560px;top:60px">AB TAG 1</div><div class="tag " style="left:560px;top:230px;background:#1B1B1B;transform:rotate(4deg)">kein Kunde geht verloren</div></div>
+<div class="cap">Ab Tag 1: Jeder verpasste Anruf bekommt <span class="hlo">sofort ein SMS.</span></div>
+<div class="scrub"><div class="line"></div><div class="prog" style="width:377.1428571428571px"></div><div class="knob" style="left:409.1428571428571px"></div>
+<div class="chs"><span class="done">HOOK</span><span class="done">BEWEIS</span><span class="done">PROBLEM</span><span class="on">SYSTEM</span><span class="">FRAGEN</span><span class="">TERMIN</span></div><small class="l">Beispiel</small><small class="r">Szene 10 / 22</small></div>
+</section><section class="fr">
+<div class="num">★</div>
+<header><div class="rule"></div><span>Schritt 2 · Google findet Sie</span><em>1:01</em></header>
+<div class="vis"><div class="hy" style="left:120px;top:-6px;transform:rotate(-3deg)"><div class="hs"><div class="hsb"><b>9:41</b><span class="isl"></span></div><div class="clk">Nach dem Auftrag</div><div class="nt hln" style="--i:0"><i style="background:#F2A33A"></i><div><b>SMS · Garage Muster</b><span>Danke für Ihren Besuch! Hätten Sie 30 Sekunden für eine Google-Bewertung?</span></div></div></div></div><div class="stars">★★★★★</div><div class="tag " style="left:650px;top:250px;background:#D8541E;transform:rotate(-4deg)">automatisch</div></div>
+<div class="cap">Neue Bewertungen jede Woche – <span class="hlo">Google findet Sie.</span></div>
+<div class="scrub"><div class="line"></div><div class="prog" style="width:419.04761904761904px"></div><div class="knob" style="left:451.04761904761904px"></div>
+<div class="chs"><span class="done">HOOK</span><span class="done">BEWEIS</span><span class="done">PROBLEM</span><span class="on">SYSTEM</span><span class="">FRAGEN</span><span class="">TERMIN</span></div><small class="l">Beispiel</small><small class="r">Szene 11 / 22</small></div>
+</section><section class="fr">
+<div class="num">24</div>
+<header><div class="rule"></div><span>Schritt 3 · KI-Chatbot</span><em>1:06</em></header>
+<div class="vis"><div class="cw" style="left:300px;top:0px;width:360px;transform:rotate(-2deg)"><div class="cwh"><i></i><b>Garage Muster · Chat</b><small>KI-Assistent · online</small></div><div class="cm in" style="--i:0"><p>Haben Sie am Samstag offen?</p></div><div class="cm bot" style="--i:1"><p>Ja, Samstag 8–12 Uhr. Soll ich Ihnen einen Termin eintragen?</p></div><div class="cm in" style="--i:2"><p>Gerne, 9 Uhr.</p></div><div class="cm bot" style="--i:3"><p>Eingetragen ✓ Der Inhaber meldet sich kurz bei Ihnen.</p></div><div class="cwi">Nachricht schreiben…<b>&#10148;</b></div></div><div class="tag " style="left:690px;top:70px;background:#1E9E95;transform:rotate(5deg)">rund um die Uhr</div><div class="tag " style="left:90px;top:200px;background:#1B1B1B;transform:rotate(-5deg)">auch um 22 Uhr</div></div>
+<div class="cap">Der Chatbot antwortet <span class="hl">rund um die Uhr.</span></div>
+<div class="scrub"><div class="line"></div><div class="prog" style="width:460.95238095238096px"></div><div class="knob" style="left:492.95238095238096px"></div>
+<div class="chs"><span class="done">HOOK</span><span class="done">BEWEIS</span><span class="done">PROBLEM</span><span class="on">SYSTEM</span><span class="">FRAGEN</span><span class="">TERMIN</span></div><small class="l">Beispiel</small><small class="r">Szene 12 / 22</small></div>
+</section><section class="fr">
+<div class="num">7</div>
+<header><div class="rule"></div><span>Schritt 3 · Aufs Handy</span><em>1:11</em></header>
+<div class="vis"><div class="hy" style="left:120px;top:-6px;transform:rotate(-3deg)"><div class="hs"><div class="hsb"><b>9:41</b><span class="isl"></span></div><div class="clk">Heute</div><div class="nt hln" style="--i:0"><i style="background:#D8541E"></i><div><b>Neue Anfrage · Website</b><span>Offerte für Gartenpflege in Altstätten</span></div></div><div class="nt" style="--i:1"><i style="background:#1E9E95"></i><div><b>Chatbot</b><span>Termin Samstag 9:00 eingetragen</span></div></div></div></div><div class="card" style="left:560px;top:40px;width:300px;transform:rotate(3deg);"><div class="cal"><div class="calh">LIVE IN</div><div class="calb"><b>7 Tagen</b><span>Website · Chatbot · Google</span></div></div></div><div class="stamp" style="left:610px;top:230px;font-size:34px">LIVE</div></div>
+<div class="cap">…und jede Anfrage landet <span class="hl">sofort auf Ihrem Handy.</span></div>
+<div class="scrub"><div class="line"></div><div class="prog" style="width:502.8571428571429px"></div><div class="knob" style="left:534.8571428571429px"></div>
+<div class="chs"><span class="done">HOOK</span><span class="done">BEWEIS</span><span class="done">PROBLEM</span><span class="on">SYSTEM</span><span class="">FRAGEN</span><span class="">TERMIN</span></div><small class="l">Beispiel</small><small class="r">Szene 13 / 22</small></div>
+</section><section class="fr">
+<div class="num">1</div>
+<header><div class="rule"></div><span>Teil des Systems · Website</span><em>1:10</em></header>
+<div class="vis"><div class="lap"><div class="lscr"><div class="site"><div class="snav"><b>GARAGE MUSTER</b><span>Service · Reparatur · Reifen</span><em>079 ••• •• ••</em></div><div class="shero"><h3>Ihre Garage<br>im Rheintal.</h3><p>Service, Reparatur und Reifenwechsel – schnell und fair.</p><div class="sbtn"><u>Jetzt anrufen</u><u class="o">Offerte anfragen</u></div></div><div class="srev">★★★★★ <span>Google-Bewertungen</span></div></div></div><div class="lbase"></div></div><div class="mph"><div class="mscr"><div class="site"><div class="snav"><b>GARAGE MUSTER</b><span>Service · Reparatur · Reifen</span><em>079 ••• •• ••</em></div><div class="shero"><h3>Ihre Garage<br>im Rheintal.</h3><p>Service, Reparatur und Reifenwechsel – schnell und fair.</p><div class="sbtn"><u>Jetzt anrufen</u><u class="o">Offerte anfragen</u></div></div><div class="srev">★★★★★ <span>Google-Bewertungen</span></div></div></div></div><div class="botb">Hallo! 👋 Wie kann ich helfen?</div><div class="tag " style="left:40px;top:250px;background:#1B1B1B;transform:rotate(-4deg)">Ihre Fotos · Ihre Texte</div><div class="tag " style="left:690px;top:6px;background:#D8541E;transform:rotate(5deg)">gratis · gehört Ihnen</div></div>
+<div class="cap">Die Website mit Ihren Fotos – <span class="hl">gratis.</span> Sie gehört Ihnen.</div>
+<div class="scrub"><div class="line"></div><div class="prog" style="width:544.7619047619048px"></div><div class="knob" style="left:576.7619047619048px"></div>
+<div class="chs"><span class="done">HOOK</span><span class="done">BEWEIS</span><span class="done">PROBLEM</span><span class="on">SYSTEM</span><span class="">FRAGEN</span><span class="">TERMIN</span></div><small class="l">Beispiel</small><small class="r">Szene 14 / 22</small></div>
+</section><section class="fr">
+<div class="num">↑</div>
+<header><div class="rule"></div><span>Vorher · Nachher</span><em>1:16</em></header>
+<div class="vis"><div class="card" style="left:70px;top:30px;width:330px;transform:rotate(-3deg);filter:grayscale(1);opacity:.85"><div class="gp"><small>VORHER</small><b>Ihr Betrieb</b><span>★★☆☆☆ · 2 Bewertungen</span><div class="gb"><u class="off">Website</u><u class="off">Anfrage</u><u>Anrufen</u></div></div></div><div class="arrow" style="left:420px;top:110px">&#10230;</div><div class="card" style="left:520px;top:50px;width:370px;transform:rotate(3deg);"><div class="gp"><small class="o">NACHHER</small><b>Ihr Betrieb</b><span>★★★★★ · neue Bewertungen jede Woche</span><div class="gb"><u class="on">Website</u><u class="on">Anfrage</u><u class="on">Anrufen</u></div></div></div><div class="tag " style="left:760px;top:0px;background:#1E9E95;transform:rotate(6deg)">gefunden</div><div class="tag " style="left:560px;top:260px;background:#D8541E;transform:rotate(-4deg)">mehr Anrufe</div></div>
+<div class="cap">Vorher unsichtbar. <span class="hlo">Nachher gefunden.</span></div>
+<div class="scrub"><div class="line"></div><div class="prog" style="width:586.6666666666666px"></div><div class="knob" style="left:618.6666666666666px"></div>
+<div class="chs"><span class="done">HOOK</span><span class="done">BEWEIS</span><span class="done">PROBLEM</span><span class="on">SYSTEM</span><span class="">FRAGEN</span><span class="">TERMIN</span></div><small class="l">Beispiel</small><small class="r">Szene 15 / 22</small></div>
+</section><section class="fr">
+<div class="num">6</div>
+<header><div class="rule"></div><span>Das Rheintaler Auftrags-System</span><em>1:22</em></header>
+<div class="vis"><div class="row" style="top:4px;left:40px"><div class="bar" style="width:420px;height:64px;--c:#D9257E"><span class=chk>&#10003;</span><span class=big3>SMS bei verpasstem Anruf</span></div></div><div class="row" style="top:96px;left:40px"><div class="bar" style="width:420px;height:64px;--c:#1E9E95"><span class=chk>&#10003;</span><span class=big3>KI-Chatbot rund um die Uhr</span></div></div><div class="row" style="top:188px;left:40px"><div class="bar" style="width:420px;height:64px;--c:#D8541E"><span class=chk>&#10003;</span><span class=big3>Google-Profil optimiert</span></div></div><div class="row" style="top:4px;left:480px"><div class="bar" style="width:420px;height:64px;--c:#F2A33A"><span class=chk>&#10003;</span><span class=big3>Bewertungs-SMS automatisch</span></div></div><div class="row" style="top:96px;left:480px"><div class="bar" style="width:420px;height:64px;--c:#1B1B1B"><span class=chk>&#10003;</span><span class=big3>Website mit Ihren Fotos</span></div></div><div class="row" style="top:188px;left:480px"><div class="bar" style="width:420px;height:64px;--c:#1E9E95"><span class=chk>&#10003;</span><span class=big3>Anfragen sofort aufs Handy</span></div></div><div class="tag " style="left:360px;top:280px;background:#1B1B1B;transform:rotate(-3deg)">alles erledigt für Sie</div></div>
+<div class="cap">Alles erledigt. <span class="hl">Sie nehmen nur die Anrufe.</span></div>
+<div class="scrub"><div class="line"></div><div class="prog" style="width:628.5714285714286px"></div><div class="knob" style="left:660.5714285714286px"></div>
+<div class="chs"><span class="done">HOOK</span><span class="done">BEWEIS</span><span class="done">PROBLEM</span><span class="on">SYSTEM</span><span class="">FRAGEN</span><span class="">TERMIN</span></div><small class="r">Szene 16 / 22</small></div>
+</section><section class="fr">
+<div class="num">G</div>
+<header><div class="rule"></div><span>Loop 1 · geschlossen</span><em>1:14</em></header>
+<div class="vis"><div class="srch" style="left:60px;top:70px;width:470px"><i class="g">G</i><span class="">Garage in der Nähe</span><b class="cur"></b><em>&#9906;</em></div><div class="srch" style="left:90px;top:150px;width:470px"><i class="g">G</i><span class="">Coiffeur Altstätten</span><b class="cur"></b><em>&#9906;</em></div><div class="srch" style="left:60px;top:230px;width:470px"><i class="g">G</i><span class="">Gärtner Oberriet</span><b class="cur"></b><em>&#9906;</em></div><div class="map"></div><div class="pin sm" style="left:640px;top:60px"><b>Oberriet</b></div><div class="pin sm" style="left:720px;top:130px"><b>Kriessern</b></div><div class="pin sm" style="left:560px;top:170px"><b>Altstätten</b></div><div class="pin sm" style="left:780px;top:210px"><b>Widnau</b></div><div class="pin sm" style="left:660px;top:250px"><b>Heerbrugg</b></div></div>
+<div class="cap">„[Ihr Beruf] <span class="hlo">in der Nähe"</span> – jeden Tag, im Rheintal.</div>
+<div class="scrub"><div class="line"></div><div class="prog" style="width:670.4761904761905px"></div><div class="knob" style="left:702.4761904761905px"></div>
+<div class="chs"><span class="done">HOOK</span><span class="done">BEWEIS</span><span class="done">PROBLEM</span><span class="on">SYSTEM</span><span class="">FRAGEN</span><span class="">TERMIN</span></div><small class="r">Szene 17 / 22</small></div>
+</section><section class="fr">
+<div class="num">0</div>
+<header><div class="rule"></div><span>Loop 2 · geschlossen</span><em>1:32</em></header>
+<div class="vis"><div class="card" style="left:140px;top:40px;width:320px;transform:rotate(-3deg);"><div class="q sm">Muss ich<br><b>etwas tun?</b></div></div><div class="stamp" style="left:540px;top:80px;font-size:80px">NEIN</div><div class="tag " style="left:240px;top:270px;background:#1B1B1B;transform:rotate(-2deg)">wir richten alles ein</div></div>
+<div class="cap">Muss ich etwas tun? <span class="hl">Nein.</span> Wir richten alles ein.</div>
+<div class="scrub"><div class="line"></div><div class="prog" style="width:712.3809523809524px"></div><div class="knob" style="left:744.3809523809524px"></div>
+<div class="chs"><span class="done">HOOK</span><span class="done">BEWEIS</span><span class="done">PROBLEM</span><span class="done">SYSTEM</span><span class="on">FRAGEN</span><span class="">TERMIN</span></div><small class="r">Szene 18 / 22</small></div>
+</section><section class="fr">
+<div class="num">0</div>
+<header><div class="rule"></div><span>Unsere Garantien</span><em>1:36</em></header>
+<div class="vis"><div class="card" style="left:40px;top:20px;width:270px;transform:rotate(-3deg);"><div class="gu"><b style="color:#1E9E95">7 Tage</b><span>In 7 Tagen live – sonst ist der erste Monat gratis.</span></div></div><div class="card" style="left:340px;top:50px;width:270px;transform:rotate(2deg);"><div class="gu"><b style="color:#D8541E">90 Tage</b><span>Keine neuen Anfragen? Wir arbeiten gratis weiter, bis sie kommen.</span></div></div><div class="card" style="left:640px;top:20px;width:270px;transform:rotate(-2deg);"><div class="gu"><b style="color:#1B1B1B">0 Bindung</b><span>Monatlich kündbar. Keine Mindestlaufzeit.</span></div></div><div class="tag " style="left:260px;top:270px;background:#D9257E;transform:rotate(-3deg)">wenn Sie mit dem System weitermachen</div></div>
+<div class="cap">Kommen keine Anfragen, <span class="hlo">arbeiten wir gratis weiter.</span></div>
+<div class="scrub"><div class="line"></div><div class="prog" style="width:754.2857142857142px"></div><div class="knob" style="left:786.2857142857142px"></div>
+<div class="chs"><span class="done">HOOK</span><span class="done">BEWEIS</span><span class="done">PROBLEM</span><span class="done">SYSTEM</span><span class="on">FRAGEN</span><span class="">TERMIN</span></div><small class="l">Bedingungen im Gespräch</small><small class="r">Szene 19 / 22</small></div>
+</section><section class="fr">
+<div class="num">1</div>
+<header><div class="rule"></div><span>Keine Bindung</span><em>1:42</em></header>
+<div class="vis"><div class="lbl" style="top:40px">VERTRAG</div><div class="row" style="top:66px;left:-20px"><div class="bar" style="width:300px;height:74px;--c:#1E9E95"><span class=big>monatlich</span></div></div><div class="lbl" style="top:180px">PREIS</div><div class="row" style="top:206px;left:-20px"><div class="bar" style="width:560px;height:74px;--c:#1B1B1B"><span class=big2>im Gespräch – offen, ohne Druck</span></div></div><div class="tag " style="left:340px;top:70px;background:#D8541E;transform:rotate(-4deg)">kündbar</div></div>
+<div class="cap">Monatlich kündbar. Den Preis besprechen wir <span class="hlo">im Gespräch.</span></div>
+<div class="scrub"><div class="line"></div><div class="prog" style="width:796.1904761904761px"></div><div class="knob" style="left:828.1904761904761px"></div>
+<div class="chs"><span class="done">HOOK</span><span class="done">BEWEIS</span><span class="done">PROBLEM</span><span class="done">SYSTEM</span><span class="on">FRAGEN</span><span class="">TERMIN</span></div><small class="r">Szene 20 / 22</small></div>
+</section><section class="fr">
+<div class="num">5</div>
+<header><div class="rule"></div><span>Nur 5 gratis Websites pro Monat</span><em>1:48</em></header>
+<div class="vis"><div class="slot" style="left:80px"><small>GARAGE</small><b>1</b><span class="sv">Oberriet</span><em>frei</em></div><div class="slot" style="left:244px"><small>COIFFEUR</small><b>1</b><span class="sv">Altstätten</span><em>frei</em></div><div class="slot" style="left:408px"><small>GARTENBAU</small><b>1</b><span class="sv">Widnau</span><em>frei</em></div><div class="slot" style="left:572px"><small>SCHREINEREI</small><b>1</b><span class="sv">Kriessern</span><em>frei</em></div><div class="slot" style="left:736px"><small>MALER</small><b>1</b><span class="sv">Heerbrugg</span><em>frei</em></div><div class="tag " style="left:200px;top:255px;background:#D9257E;transform:rotate(-3deg)">nur 5 pro Monat · 1 pro Branche und Gemeinde</div></div>
+<div class="cap">Nur <span class="hlo">5 gratis Websites</span> pro Monat.</div>
+<div class="scrub"><div class="line"></div><div class="prog" style="width:838.0952380952381px"></div><div class="knob" style="left:870.0952380952381px"></div>
+<div class="chs"><span class="done">HOOK</span><span class="done">BEWEIS</span><span class="done">PROBLEM</span><span class="done">SYSTEM</span><span class="done">FRAGEN</span><span class="on">TERMIN</span></div><small class="l">Beispiel</small><small class="r">Szene 21 / 22</small></div>
+</section><section class="fr">
+<div class="num">→</div>
+<header><div class="rule"></div><span>Ihr nächster Schritt</span><em>1:55</em></header>
+<div class="vis"><div class="photo dim"><img class="pimg" src="assets/stgallen_winter.jpg"></div><div class="key" style="left:200px;top:60px;width:560px;font-size:56px;text-align:center">GRATIS WEBSITE SICHERN</div><div class="sub" style="left:200px;right:auto;width:560px;top:240px;font-size:17px;line-height:1.35;text-align:center">Gratis 15-Min.-Gespräch:<br>Ihre neue Website + Google-Check live</div></div>
+<div class="cap">Buchen Sie unten Ihr <span class="hlo">gratis 15-Min.-Gespräch.</span></div>
+<div class="scrub"><div class="line"></div><div class="prog" style="width:880.0px"></div><div class="knob" style="left:912.0px"></div>
+<div class="chs"><span class="done">HOOK</span><span class="done">BEWEIS</span><span class="done">PROBLEM</span><span class="done">SYSTEM</span><span class="done">FRAGEN</span><span class="on">TERMIN</span></div><small class="r">Szene 22 / 22</small></div>
+</section></body></html>

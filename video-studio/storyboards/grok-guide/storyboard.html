@@ -1,0 +1,190 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Paper Data Storyboard</title><style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#1a1a1a;font-family:Inter,sans-serif;width:2744px;padding:12px;display:grid;grid-template-columns:repeat(5,540px);gap:4px}
+.fr{position:relative;width:540px;height:960px;overflow:hidden;color:#1B1B1B;
+ background:radial-gradient(120% 90% at 50% 40%,#F4F0E8 0%,#ECE6DA 70%,#E2DBCD 100%)}
+.fr::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.035) 0 1px,transparent 1px 36px),repeating-linear-gradient(90deg,rgba(0,0,0,.035) 0 1px,transparent 1px 36px)}
+.num{position:absolute;left:-20px;bottom:-120px;font:800 430px/1 Inter;letter-spacing:-.06em;color:rgba(60,45,25,.06);white-space:nowrap}
+header{position:absolute;left:40px;right:40px;top:78px;border-top:1px solid #1B1B1B;padding-top:10px;display:flex;justify-content:space-between;font:800 13px Inter;letter-spacing:.08em;text-transform:uppercase}
+header .rule{position:absolute;left:0;top:-3px;width:46px;height:5px;background:#1B1B1B}
+header em{font-style:normal}
+.vis{position:absolute;left:0;right:0;top:125px;height:470px}
+.cap{position:absolute;left:40px;right:40px;top:620px;font:800 44px/1.08 Inter;letter-spacing:-.035em}
+.hl,.hlo{color:#fff;background:#1B1B1B;padding:0 .12em;border-radius:.08em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.hlo{background:#D8541E}
+.g{color:#9A9286}
+.scrub{position:absolute;left:0;right:0;top:820px;height:70px;font:700 11px Inter;color:#6D665B}
+.scrub .line{position:absolute;left:40px;right:40px;top:0;height:2px;background:#bdb5a7}
+.scrub .prog{position:absolute;left:40px;top:-1px;height:4px;background:#1B1B1B}.scrub .prog::after{content:"";position:absolute;left:345.0px;right:0;top:0;bottom:0;background:#D8541E}
+.scrub .knob{position:absolute;top:-8px;width:18px;height:18px;border-radius:50%;background:#1B1B1B;box-shadow:0 3px 6px rgba(0,0,0,.3)}
+.scrub .fl{position:absolute;top:-26px;width:2px;height:26px;background:#D8541E}.scrub .fl::after{content:"";position:absolute;left:2px;top:0;border-left:14px solid #D8541E;border-top:6px solid transparent;border-bottom:6px solid transparent}
+.scrub span{position:absolute;top:14px;transform:translateX(-50%)}
+.scrub small{position:absolute;top:34px;font:500 10px Inter}.scrub .l{left:40px}.scrub .r{right:40px}
+.row{position:absolute}
+.bar{position:relative;border-radius:7px;display:flex;align-items:center;padding:0 18px;color:#fff;
+ background:linear-gradient(180deg,color-mix(in srgb,var(--c),#fff 22%) 0%,var(--c) 45%,color-mix(in srgb,var(--c),#000 18%) 100%);
+ box-shadow:inset 0 2px 0 rgba(255,255,255,.35),0 8px 0 color-mix(in srgb,var(--c),#000 40%),0 22px 30px rgba(50,30,10,.28)}
+.bar b{font:800 18px Inter}
+.dm{display:flex;align-items:center;gap:10px;font:700 19px Inter;white-space:nowrap}
+.dm em{width:24px;height:24px;border-radius:6px;background:rgba(255,255,255,.9);box-shadow:inset 0 0 0 5px rgba(0,0,0,.15)}
+.pl{padding-left:24px}
+.big{font:800 30px Inter;letter-spacing:-.02em;white-space:nowrap}.big2{font:800 28px Inter;letter-spacing:-.02em}
+.chk{width:34px;height:34px;border-radius:50%;background:#fff;color:#1B1B1B;display:grid;place-items:center;font:900 20px Inter;margin-right:14px}
+.lbl{position:absolute;left:40px;font:800 13px Inter;letter-spacing:.12em}
+.badge{position:absolute;min-width:62px;height:62px;padding:0 12px;border-radius:31px;background:#D8541E;color:#fff;font:800 30px Inter;display:grid;place-items:center;box-shadow:0 5px 0 #8f3510,0 14px 24px rgba(0,0,0,.3);border:3px solid #fff}
+.tag{position:absolute;padding:8px 14px 8px 22px;border-radius:6px;color:#fff;font:800 17px Inter;white-space:nowrap;box-shadow:0 4px 0 rgba(0,0,0,.25),0 12px 20px rgba(0,0,0,.2)}
+.tag::before{content:"";position:absolute;left:8px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:#F4F0E8}
+.card{position:absolute;background:#FBFAF6;border-radius:16px;padding:18px;box-shadow:0 2px 0 #d8d1c3,0 24px 40px rgba(70,50,20,.22)}
+.bub .who{display:flex;align-items:center;gap:10px;font:800 14px Inter;letter-spacing:.04em;text-transform:uppercase;margin-bottom:10px}
+.bub .who i{width:30px;height:30px;border-radius:50%;background:#1B1B1B;color:#fff;font:800 12px Inter;font-style:normal;display:grid;place-items:center}
+.bub .who i.ai{background:#D8541E}
+.bub .who span{margin-left:auto;font-weight:500;color:#9A9286;text-transform:none}
+.bub .txt{font:700 26px/1.25 Inter;letter-spacing:-.02em}
+mark{background:#1B1B1B;color:#fff;padding:0 .1em;border-radius:.1em}mark.o{background:#D8541E}
+.ptag{position:absolute;width:190px;padding:22px 16px 18px;border-radius:10px 10px 10px 10px;background:#F7F3EA;border:2px solid #1B1B1B;font:800 34px Inter;text-align:center;box-shadow:0 6px 0 #c9c0b0,0 20px 30px rgba(0,0,0,.2)}
+.ptag::before{content:"";position:absolute;left:50%;top:9px;width:12px;height:12px;margin-left:-6px;border-radius:50%;border:2px solid #1B1B1B;background:#ECE6DA}
+.ptag small{display:block;font:600 14px Inter;color:#7d766a;margin-top:4px}.ptag s{text-decoration-thickness:4px;text-decoration-color:#D8541E}
+.ptag.dark{background:#1B1B1B;color:#fff;font-size:30px}.ptag.dark small{color:#bdb5a7}
+.slot{position:absolute;top:140px;width:140px;height:170px;border-radius:14px;background:#FBFAF6;box-shadow:0 6px 0 #d0c8b8,0 20px 30px rgba(0,0,0,.18);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.slot small{font:800 12px Inter;letter-spacing:.12em;color:#8a8275}.slot b{font:800 42px Inter;letter-spacing:-.03em}
+.slot.up{top:96px;background:#D8541E;color:#fff;box-shadow:0 8px 0 #8f3510,0 28px 40px rgba(0,0,0,.28);transform:rotate(-3deg)}.slot.up small{color:#ffe1d3}
+.slot em{font:800 12px Inter;font-style:normal;background:#fff;color:#D8541E;padding:3px 8px;border-radius:4px;text-transform:uppercase;letter-spacing:.1em}
+.flag{position:absolute;width:3px;height:60px;background:#1B1B1B}.flag::after{content:"";position:absolute;left:3px;top:0;border-left:30px solid #D8541E;border-top:12px solid transparent;border-bottom:12px solid transparent}
+.cal .calh{background:#D8541E;color:#fff;font:800 15px Inter;letter-spacing:.12em;padding:12px 16px;border-radius:10px 10px 0 0;margin:-18px -18px 0}
+.cal .calb{padding:26px 4px 10px}.cal b{display:block;font:800 72px Inter;letter-spacing:-.05em}.cal span{font:600 18px Inter;color:#7d766a}
+.stamp{position:absolute;left:230px;top:250px;padding:10px 22px;border:6px solid #D8541E;color:#D8541E;font:900 50px Inter;letter-spacing:.06em;border-radius:12px;transform:rotate(-12deg);background:rgba(244,240,232,.6)}
+.chart{position:absolute;left:40px;top:40px;width:460px;height:380px}
+.col{position:absolute;bottom:40px;width:50px;border-radius:6px 6px 2px 2px;background:linear-gradient(90deg,color-mix(in srgb,var(--c),#fff 15%),var(--c));box-shadow:6px 0 0 color-mix(in srgb,var(--c),#000 40%),0 16px 22px rgba(0,0,0,.2)}
+.col span{position:absolute;top:-30px;left:0;right:0;text-align:center;font:800 20px Inter;color:#1B1B1B}
+.base{position:absolute;left:-10px;right:-10px;bottom:30px;height:10px;border-radius:4px;background:#1B1B1B}
+.cut{position:absolute;top:0;bottom:30px;border-left:2px dashed #D8541E}.cut i{position:absolute;top:-6px;left:6px;background:#D8541E;color:#fff;font:800 13px Inter;font-style:normal;padding:4px 8px;border-radius:4px;white-space:nowrap}
+.key{position:absolute;left:60px;top:90px;width:420px;height:170px;border-radius:26px;display:grid;place-items:center;color:#fff;font:900 76px Inter;letter-spacing:-.02em;
+ background:linear-gradient(180deg,#E8703C,#D8541E 50%,#B9441A);box-shadow:inset 0 3px 0 rgba(255,255,255,.4),0 16px 0 #7f2e0d,0 40px 50px rgba(0,0,0,.3)}
+.key.big{font-size:110px;top:70px;height:200px}
+.cbox{position:absolute;left:60px;top:320px;width:420px;height:58px;border-radius:29px;background:#FBFAF6;border:1px solid #d6cfc1;display:flex;align-items:center;gap:12px;padding:0 10px;font:500 19px Inter;color:#8a8275;box-shadow:0 10px 20px rgba(0,0,0,.12)}
+.cbox i{width:38px;height:38px;border-radius:50%;background:#1B1B1B}.cbox b{margin-left:auto;color:#1B1B1B}
+
+.ph{position:absolute;border-radius:40px;background:#0b0b0b;padding:9px;box-shadow:inset 0 0 0 2px #2b2b2b,0 0 0 1px #000,0 30px 50px rgba(50,30,10,.35),0 6px 0 #1a1a1a}
+.scr{position:relative;width:100%;height:100%;border-radius:32px;overflow:hidden;background:#000;color:#fff;font-family:Inter,-apple-system,sans-serif;display:flex;flex-direction:column}
+.sb{height:30px;display:flex;align-items:center;justify-content:space-between;padding:0 20px 0 24px;font:700 11px Inter;position:relative}
+.sb .isl{position:absolute;left:50%;top:6px;width:72px;height:20px;margin-left:-36px;border-radius:12px;background:#111}
+.sb em{display:flex;gap:2px;align-items:flex-end}.sb s{width:3px;background:#fff;border-radius:1px}.sb s:nth-child(1){height:4px}.sb s:nth-child(2){height:6px}.sb s:nth-child(3){height:8px}.sb s:nth-child(4){height:10px}
+.hd{height:46px;display:flex;align-items:center;gap:9px;padding:0 12px;border-bottom:1px solid #1f1f1f}
+.hd svg{width:20px;height:20px;flex:none}.hd .pav{width:30px;height:30px;border-radius:50%;flex:none;background:radial-gradient(circle at 50% 38%,#d9b59a 0 28%,transparent 29%),radial-gradient(circle at 50% 100%,#3b4a5c 0 45%,transparent 46%),#8a9bb0}
+.hd b{display:block;font:700 14px Inter}.hd small{display:block;font:400 10px Inter;color:#a8a8a8}
+.hd span{margin-left:auto;display:flex;gap:14px}
+.th{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:5px;overflow:hidden;padding:10px 10px 8px}
+.m{display:flex;align-items:flex-end;gap:6px}.m.out{justify-content:flex-end}
+.av{width:20px;height:20px;border-radius:50%;flex:none;background:radial-gradient(circle at 50% 38%,#d9b59a 0 28%,transparent 29%),radial-gradient(circle at 50% 100%,#3b4a5c 0 45%,transparent 46%),#8a9bb0}.av.sp{visibility:hidden}
+.b{max-width:78%;padding:8px 12px;border-radius:18px;font:500 13.5px/1.3 Inter;letter-spacing:-.005em}
+.b.in{background:#262626}
+.b.out{background:linear-gradient(135deg,#3797F0 0%,#5B51F0 55%,#A033FF 100%)}
+.b.hlb{box-shadow:0 0 0 2.5px #F2A33A,0 0 22px rgba(242,163,58,.55)}
+.seen{align-self:flex-end;font:400 9.5px Inter;color:#a8a8a8;margin:1px 4px 0}
+.typing{display:flex;gap:3px;padding:10px 12px}.typing u{width:6px;height:6px;border-radius:50%;background:#8e8e8e}
+.in-bar{margin:6px 10px 14px;height:38px;border-radius:19px;background:#262626;display:flex;align-items:center;gap:10px;padding:0 12px 0 4px;font:400 11.5px Inter;color:#a8a8a8}
+.in-bar .cam{width:30px;height:30px;border-radius:50%;background:#3797F0;display:grid;place-items:center}.in-bar .cam svg{width:17px;height:17px}
+.in-bar span{flex:1}.in-bar>svg{width:18px;height:18px}
+
+.wp{position:absolute;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 6px 0 #d0c8b8,0 20px 30px rgba(0,0,0,.2)}
+.pbar{height:22px;background:#ECE6DA;display:flex;align-items:center;gap:4px;padding:0 8px}.pbar i{width:7px;height:7px;border-radius:50%;background:#c9c0b0}
+.pbar span{margin-left:8px;font:700 9px Inter;color:#9A9286;background:#fff;border-radius:5px;padding:2px 8px;flex:1}
+.pb{padding:12px}.ph1{height:12px;border-radius:4px;background:#1B1B1B;margin-bottom:6px}.ph1.s{width:70%}
+.ph2{height:8px;width:85%;border-radius:4px;background:#d6cfc1;margin-bottom:10px}
+.vid{position:relative;height:86px;border-radius:8px;background:linear-gradient(135deg,#2a2a2a,#111);margin-bottom:10px;display:grid;place-items:center}
+.vid b{width:34px;height:34px;border-radius:50%;background:#D8541E;position:relative}.vid b::after{content:"";position:absolute;left:13px;top:10px;border-left:12px solid #fff;border-top:7px solid transparent;border-bottom:7px solid transparent}
+.vid span{position:absolute;right:8px;bottom:6px;font:700 9px Inter;color:#bbb}
+.pf{height:22px;border:1.5px solid #d6cfc1;border-radius:6px;margin-bottom:6px}
+.pbtn{text-align:center;font:800 13px Inter;color:#fff;background:#D8541E;border-radius:7px;padding:8px;box-shadow:0 3px 0 #8f3510}
+.prod{height:86px;border-radius:8px;background:radial-gradient(circle at 50% 60%,#F2A33A 0 26%,transparent 27%),linear-gradient(135deg,#F4F0E8,#E2DBCD);margin-bottom:8px}
+.stars{font:900 12px Inter;color:#F2A33A;margin-bottom:8px;letter-spacing:2px}.ask{margin-top:7px;font:800 10px Inter;color:#1E9E95;text-align:center}
+.pn{font:800 12px Inter;letter-spacing:.08em;text-transform:uppercase;text-align:center;padding:7px;background:#1B1B1B;color:#fff}
+.bolt{position:absolute;left:238px;top:300px;width:64px;height:64px;border-radius:50%;background:#F2A33A;display:grid;place-items:center;font-size:34px;box-shadow:0 5px 0 #a86a17,0 14px 20px rgba(0,0,0,.25);z-index:3}
+.big35{position:absolute;font:900 120px/1 Inter;letter-spacing:-.06em;color:#1B1B1B}.big35 small{font:800 28px Inter;letter-spacing:0;margin-left:4px}
+.big35 em{display:block;font:800 16px Inter;font-style:normal;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:#D8541E;padding:4px 10px;border-radius:5px;width:max-content;margin-top:4px}
+.lg{position:absolute;background:#fff;border-radius:12px;padding:10px 16px 12px;box-shadow:0 5px 0 #d0c8b8,0 16px 24px rgba(0,0,0,.18)}
+.lg small{display:block;font:800 11px Inter;letter-spacing:.12em;color:#9A9286;text-transform:uppercase;margin-bottom:4px}.lg img{display:block;height:44px}
+.glg{display:block;height:30px;margin-bottom:10px}
+.blr{display:inline-block;height:14px;border-radius:7px;background:linear-gradient(90deg,#cfc7b8,#e4ddd0,#cfc7b8);filter:blur(2.5px);vertical-align:middle;margin-left:10px}
+.blr.dk{background:linear-gradient(90deg,#bdb4a4,#d9d1c3,#bdb4a4)}
+.pgt{display:flex;gap:6px;margin-bottom:16px}.pgt span{font:800 13px Inter;padding:6px 10px;border-radius:6px;background:#ECE6DA;color:#7d766a}.pgt .on{background:#1B1B1B;color:#fff}
+.fld{font:700 16px Inter;color:#6D665B;padding:12px 14px;border:1.5px solid #d6cfc1;border-radius:10px;margin-bottom:10px;background:#fff;display:flex;align-items:center}
+.sbm{margin-top:8px;text-align:center;font:800 22px Inter;color:#fff;background:#D8541E;border-radius:10px;padding:14px;box-shadow:0 5px 0 #8f3510}
+.rth{font:800 22px Inter;margin-bottom:12px}
+.rr{padding:12px 0;border-top:1px solid #e4ddd0}.rr small{display:block;font:800 11px Inter;letter-spacing:.12em;color:#9A9286;margin-bottom:4px}.rr div{font:600 17px Inter;display:flex;align-items:center}.rr b{font:800 19px Inter}
+.pg{position:absolute;left:40px;width:200px;height:96px;border-radius:12px;background:#FBFAF6;box-shadow:0 5px 0 #d0c8b8,0 16px 24px rgba(0,0,0,.15);padding:18px}
+.pg b{display:block;font:800 20px Inter}.pg span{font:600 14px Inter;color:#9A9286}
+.arw{position:absolute;left:250px;width:90px;height:4px;background:#1B1B1B}.arw::after{content:"";position:absolute;right:-4px;top:-8px;border-left:14px solid #1B1B1B;border-top:10px solid transparent;border-bottom:10px solid transparent}
+.hook{position:absolute;left:350px;top:40px;width:150px;height:336px;border-radius:16px;display:grid;place-items:center;writing-mode:vertical-rl;color:#fff;font:900 34px Inter;letter-spacing:.12em;background:linear-gradient(180deg,#E8703C,#D8541E 50%,#B9441A);box-shadow:0 10px 0 #7f2e0d,0 30px 40px rgba(0,0,0,.25)}
+.ag{display:flex;align-items:center;gap:10px;margin-bottom:14px}.ag i{width:34px;height:34px;border-radius:50%}.ag b{font:800 20px Inter}.ag span{margin-left:auto;font:700 13px Inter;color:#9A9286}
+.nb{font:900 15px Inter;letter-spacing:.12em;color:#fff;background:#1FA35B;display:inline-block;padding:6px 10px;border-radius:6px;margin-bottom:12px}
+.sub{margin-left:auto;font:700 16px Inter;opacity:.9;white-space:nowrap}
+.cnt{position:absolute;left:0;right:0;top:60px;text-align:center;font:900 190px/1 Inter;letter-spacing:-.06em}.cnt small{font:800 40px Inter;letter-spacing:0;margin-left:8px}
+.ck{position:absolute;top:300px;width:92px;height:92px;border-radius:18px;background:var(--c);color:#fff;font:900 46px/92px Inter;text-align:center;box-shadow:0 6px 0 rgba(0,0,0,.3),0 18px 24px rgba(0,0,0,.18)}
+.ck small{position:absolute;left:0;right:0;top:100px;font:800 13px Inter;letter-spacing:.06em;color:#1B1B1B;line-height:1.2}
+.gh{font:800 24px/1.15 Inter;letter-spacing:-.02em;margin-bottom:14px}
+.gs{display:flex;align-items:center;gap:12px;font:700 19px Inter;padding:11px 0;border-top:1px solid #e4ddd0}.gs i{width:30px;height:30px;border-radius:50%;background:#1B1B1B;color:#fff;font:800 14px/30px Inter;font-style:normal;text-align:center;flex:none}
+</style></head><body><section class="fr">
+<div class="num">35</div>
+<header><div class="rule"></div><span>Real lead</span><em>Webhook → call</em></header>
+<div class="vis"><div class="wp" style="left:8px;top:40px;width:160px;transform:rotate(-6deg);"><div class="pbar"><i></i><i></i><i></i><span>yourbrand.com</span></div><div class="pb"><div class="ph1"></div><div class="ph2"></div><div class="vid"><b></b><span>12:47</span></div><div class="pbtn">Book my call</div></div><div class="pn">VSL page</div></div><div class="wp" style="left:188px;top:14px;width:165px;transform:rotate(0deg);z-index:2"><div class="pbar"><i></i><i></i><i></i><span>yourbrand.com</span></div><div class="pb"><div class="ph1"></div><div class="ph1 s"></div><div class="ph2"></div><div class="pf"></div><div class="pf"></div><div class="pbtn">Get my quote</div></div><div class="pn">Landing page</div></div><div class="wp" style="left:368px;top:40px;width:160px;transform:rotate(6deg);"><div class="pbar"><i></i><i></i><i></i><span>yourbrand.com</span></div><div class="pb"><div class="prod"><i></i></div><div class="ph1 s"></div><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><div class="pbtn">Buy now</div><div class="ask">Questions? Ask us &#8594;</div></div><div class="pn">Product page</div></div><div class="bolt">&#9889;</div><div class="lg" style="left:40px;top:372px;transform:rotate(-3deg)"><small>connected to</small><img src="shots/grokbot_logo.png"></div><div class="big35" style="left:300px;top:335px">35<small>sec</small><em>to a call</em></div></div>
+<div class="cap">This lead got a call in <span class="hl">35 seconds.</span></div>
+<div class="scrub"><div class="line"></div><div class="prog" style="width:0.0px"></div><div class="fl" style="left:385.0px"></div>
+<div class="knob" style="left:31.0px"></div><span style="left:40.0px">HOOK</span><span style="left:97.5px">RETAIN</span><span style="left:385.0px">REWARD</span><small class="l">Details blurred for privacy</small><small class="r">Frame 1 of 9</small></div>
+</section><section class="fr">
+<div class="num">zZ</div>
+<header><div class="rule"></div><span>The problem</span><em>Every night</em></header>
+<div class="vis"><div class="lbl" style="top:60px">LEAD FILLS THE FORM</div><div class="row" style="top:86px;left:-20px"><div class="bar" style="width:250px;height:70px;--c:#1B1B1B;"><span class='big pl'>9:14 PM</span></div></div><div class="lbl" style="top:210px">YOU REPLY</div><div class="row" style="top:236px;left:-20px"><div class="bar" style="width:490px;height:70px;--c:#D9257E;"><span class='big pl'>next morning</span></div></div><div class="tag" style="left:250px;top:340px;background:#F2A33A;transform:rotate(-4deg)">lead gone cold</div><div class="tag" style="left:40px;top:400px;background:#D8541E;transform:rotate(3deg)">fixed in 3 steps &#8595;</div></div>
+<div class="cap">Most leads wait <span class="g">until morning.</span></div>
+<div class="scrub"><div class="line"></div><div class="prog" style="width:57.5px"></div><div class="fl" style="left:385.0px"></div>
+<div class="knob" style="left:88.5px"></div><span style="left:40.0px">HOOK</span><span style="left:97.5px">RETAIN</span><span style="left:385.0px">REWARD</span><small class="l">Details blurred for privacy</small><small class="r">Frame 2 of 9</small></div>
+</section><section class="fr">
+<div class="num">1</div>
+<header><div class="rule"></div><span>Step 1</span><em>Webhook</em></header>
+<div class="vis"><div class="ph" style="left:90px;top:0px;width:360px;height:400px;transform:rotate(-2deg)"><div class="scr"><img src="shots/webhook.jpg" style="width:100%;height:100%;object-fit:cover;object-position:top"></div></div><div class="tag" style="left:250px;top:400px;background:#D8541E;transform:rotate(5deg)">copy URL + header</div></div>
+<div class="cap">Step 1: create a <span class="hl">webhook.</span></div>
+<div class="scrub"><div class="line"></div><div class="prog" style="width:115.0px"></div><div class="fl" style="left:385.0px"></div>
+<div class="knob" style="left:146.0px"></div><span style="left:40.0px">HOOK</span><span style="left:97.5px">RETAIN</span><span style="left:385.0px">REWARD</span><small class="l">Details blurred for privacy</small><small class="r">Frame 3 of 9</small></div>
+</section><section class="fr">
+<div class="num">2</div>
+<header><div class="rule"></div><span>Step 2</span><em>Any page</em></header>
+<div class="vis"><div class="wp" style="left:18px;top:-10px;width:150px;transform:rotate(-3deg);"><div class="pbar"><i></i><i></i><i></i><span>yourbrand.com</span></div><div class="pb"><div class="ph1"></div><div class="ph2"></div><div class="vid"><b></b><span>12:47</span></div><div class="pbtn">Book my call</div></div><div class="pn">VSL page</div></div><div class="wp" style="left:30px;top:232px;width:150px;transform:rotate(2deg);"><div class="pbar"><i></i><i></i><i></i><span>yourbrand.com</span></div><div class="pb"><div class="ph1"></div><div class="ph1 s"></div><div class="ph2"></div><div class="pf"></div><div class="pf"></div><div class="pbtn">Get my quote</div></div><div class="pn">Landing page</div></div><div class="wp" style="left:200px;top:110px;width:150px;transform:rotate(-2deg);"><div class="pbar"><i></i><i></i><i></i><span>yourbrand.com</span></div><div class="pb"><div class="prod"><i></i></div><div class="ph1 s"></div><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><div class="pbtn">Buy now</div><div class="ask">Questions? Ask us &#8594;</div></div><div class="pn">Product page</div></div><div class="arw" style="left:362px;top:230px;width:36px"></div><div class="hook" style="left:410px;width:100px;font-size:26px">WEBHOOK</div><div class="tag" style="left:250px;top:420px;background:#1E9E95;transform:rotate(-4deg)">on submit</div></div>
+<div class="cap">Step 2: your page <span class="hlo">sends</span> the form.</div>
+<div class="scrub"><div class="line"></div><div class="prog" style="width:172.5px"></div><div class="fl" style="left:385.0px"></div>
+<div class="knob" style="left:203.5px"></div><span style="left:40.0px">HOOK</span><span style="left:97.5px">RETAIN</span><span style="left:385.0px">REWARD</span><small class="l">Details blurred for privacy</small><small class="r">Frame 4 of 9</small></div>
+</section><section class="fr">
+<div class="num">3</div>
+<header><div class="rule"></div><span>Step 3</span><em>Leader bot</em></header>
+<div class="vis"><div class="ph" style="left:110px;top:-10px;width:320px;height:460px;transform:rotate(2deg)"><div class="scr"><img src="shots/booking.jpg" style="width:100%;height:100%;object-fit:cover;object-position:top"></div></div><div class="tag" style="left:20px;top:60px;background:#1FA35B;transform:rotate(-6deg)">leader bot</div><div class="tag" style="left:330px;top:420px;background:#1B1B1B;transform:rotate(4deg)">data blurred</div></div>
+<div class="cap">Step 3: the <span class="hl">leader bot</span> reads it.</div>
+<div class="scrub"><div class="line"></div><div class="prog" style="width:230.0px"></div><div class="fl" style="left:385.0px"></div>
+<div class="knob" style="left:261.0px"></div><span style="left:40.0px">HOOK</span><span style="left:97.5px">RETAIN</span><span style="left:385.0px">REWARD</span><small class="l">Details blurred for privacy</small><small class="r">Frame 5 of 9</small></div>
+</section><section class="fr">
+<div class="num">4</div>
+<header><div class="rule"></div><span>The team</span><em>In parallel</em></header>
+<div class="vis"><div class="ph" style="left:20px;top:20px;width:270px;height:250px;transform:rotate(-4deg)"><div class="scr"><img src="shots/members.jpg" style="width:100%;height:100%;object-fit:cover;object-position:top"></div></div><div class="ph" style="left:250px;top:40px;width:270px;height:430px;transform:rotate(3deg)"><div class="scr"><img src="shots/team2.jpg" style="width:100%;height:100%;object-fit:cover;object-position:top"></div></div><div class="tag" style="left:30px;top:330px;background:#D8541E;transform:rotate(-5deg)">1 leader + 4 helpers</div></div>
+<div class="cap">Then <span class="hlo">4 helpers</span> work at once.</div>
+<div class="scrub"><div class="line"></div><div class="prog" style="width:287.5px"></div><div class="fl" style="left:385.0px"></div>
+<div class="knob" style="left:318.5px"></div><span style="left:40.0px">HOOK</span><span style="left:97.5px">RETAIN</span><span style="left:385.0px">REWARD</span><small class="l">Details blurred for privacy</small><small class="r">Frame 6 of 9</small></div>
+</section><section class="fr">
+<div class="num">✓</div>
+<header><div class="rule"></div><span>Real run</span><em>Webhook → call</em></header>
+<div class="vis"><div class="cnt"><b data-count="35" data-cd="250">35</b><small>sec</small></div><div class="ck" style="left:60px;--c:#F2A33A">&#10003;<small>CRM</small></div><div class="ck" style="left:168px;--c:#7C5CF0">&#10003;<small>Caller</small></div><div class="ck" style="left:276px;--c:#E8541E">&#10003;<small>Email</small></div><div class="ck" style="left:384px;--c:#1B1B1B">&#10003;<small>Calendar</small></div><div class="tag" style="left:320px;top:40px;background:#D8541E;transform:rotate(6deg)">my own system</div></div>
+<div class="cap">All done in <span class="hl">under 1 minute.</span></div>
+<div class="scrub"><div class="line"></div><div class="prog" style="width:345.0px"></div><div class="fl" style="left:385.0px"></div>
+<div class="knob" style="left:376.0px"></div><span style="left:40.0px">HOOK</span><span style="left:97.5px">RETAIN</span><span style="left:385.0px">REWARD</span><small class="l">Details blurred for privacy</small><small class="r">Frame 7 of 9</small></div>
+</section><section class="fr">
+<div class="num">6</div>
+<header><div class="rule"></div><span>Free guide</span><em>6 steps</em></header>
+<div class="vis"><div class="card" style="left:60px;top:10px;width:420px;transform:rotate(-2deg);"><img class="glg" src="shots/grokbot_logo.png"><div class="gh">Connect a Grok bot to your page</div><div class="gs"><i>1</i>Create the webhook</div><div class="gs"><i>2</i>Copy URL + key</div><div class="gs"><i>3</i>Add it to your form</div><div class="gs"><i>4</i>Write the leader prompt</div><div class="gs"><i>5</i>Give each helper 1 job</div><div class="gs"><i>6</i>Test with your own lead</div></div><div class="tag" style="left:400px;top:470px;background:#1E9E95;transform:rotate(-6deg)">free</div></div>
+<div class="cap">Every step in <span class="hl">one guide.</span></div>
+<div class="scrub"><div class="line"></div><div class="prog" style="width:402.5px"></div><div class="fl" style="left:385.0px"></div>
+<div class="knob" style="left:433.5px"></div><span style="left:40.0px">HOOK</span><span style="left:97.5px">RETAIN</span><span style="left:385.0px">REWARD</span><small class="l">Details blurred for privacy</small><small class="r">Frame 8 of 9</small></div>
+</section><section class="fr">
+<div class="num">→</div>
+<header><div class="rule"></div><span>Your turn</span><em>Now</em></header>
+<div class="vis"><div class="key">GROK</div><div class="cbox"><i></i>Add a comment…<b>&#10148;</b></div><div class="tag" style="left:350px;top:40px;background:#D8541E;transform:rotate(10deg)">I'll DM you</div></div>
+<div class="cap">Comment <span class="hl">"GROK"</span></div>
+<div class="scrub"><div class="line"></div><div class="prog" style="width:460.0px"></div><div class="fl" style="left:385.0px"></div>
+<div class="knob" style="left:491.0px"></div><span style="left:40.0px">HOOK</span><span style="left:97.5px">RETAIN</span><span style="left:385.0px">REWARD</span><small class="l">Details blurred for privacy</small><small class="r">Frame 9 of 9</small></div>
+</section></body></html>

@@ -1,0 +1,301 @@
+{
+ "duration": 141.74,
+ "fps": 30,
+ "sfx": [
+  {
+   "file": "boom",
+   "at": 0,
+   "gain": -9
+  },
+  {
+   "file": "riser",
+   "at": 0.25,
+   "gain": -20
+  },
+  {
+   "file": "whoosh",
+   "at": 5.84,
+   "gain": -17
+  },
+  {
+   "file": "boom",
+   "at": 6.59,
+   "gain": -10
+  },
+  {
+   "file": "whoosh",
+   "at": 12.8,
+   "gain": -17
+  },
+  {
+   "file": "click",
+   "at": 13.35,
+   "gain": -12
+  },
+  {
+   "file": "pop",
+   "at": 13.4,
+   "gain": -12
+  },
+  {
+   "file": "whoosh",
+   "at": 17.94,
+   "gain": -17
+  },
+  {
+   "file": "pop",
+   "at": 18.16,
+   "gain": -17
+  },
+  {
+   "file": "pop",
+   "at": 18.27,
+   "gain": -17
+  },
+  {
+   "file": "pop",
+   "at": 18.38,
+   "gain": -17
+  },
+  {
+   "file": "whoosh",
+   "at": 26.22,
+   "gain": -17
+  },
+  {
+   "file": "whoosh",
+   "at": 32.379,
+   "gain": -17
+  },
+  {
+   "file": "whoosh",
+   "at": 40.0,
+   "gain": -17
+  },
+  {
+   "file": "ding",
+   "at": 40.75,
+   "gain": -15
+  },
+  {
+   "file": "ding",
+   "at": 41.3,
+   "gain": -15
+  },
+  {
+   "file": "ding",
+   "at": 41.85,
+   "gain": -15
+  },
+  {
+   "file": "whoosh",
+   "at": 46.46,
+   "gain": -17
+  },
+  {
+   "file": "whoosh",
+   "at": 53.64,
+   "gain": -17
+  },
+  {
+   "file": "pop",
+   "at": 53.86,
+   "gain": -17
+  },
+  {
+   "file": "pop",
+   "at": 53.97,
+   "gain": -17
+  },
+  {
+   "file": "pop",
+   "at": 54.08,
+   "gain": -17
+  },
+  {
+   "file": "pop",
+   "at": 54.24,
+   "gain": -12
+  },
+  {
+   "file": "whoosh",
+   "at": 59.9,
+   "gain": -17
+  },
+  {
+   "file": "boom",
+   "at": 60.65,
+   "gain": -10
+  },
+  {
+   "file": "ding",
+   "at": 60.65,
+   "gain": -15
+  },
+  {
+   "file": "ding",
+   "at": 61.2,
+   "gain": -15
+  },
+  {
+   "file": "whoosh",
+   "at": 68.58,
+   "gain": -17
+  },
+  {
+   "file": "ding",
+   "at": 69.33,
+   "gain": -15
+  },
+  {
+   "file": "whoosh",
+   "at": 77.5,
+   "gain": -17
+  },
+  {
+   "file": "pop",
+   "at": 78.1,
+   "gain": -15
+  },
+  {
+   "file": "pop",
+   "at": 78.75,
+   "gain": -15
+  },
+  {
+   "file": "pop",
+   "at": 79.4,
+   "gain": -15
+  },
+  {
+   "file": "pop",
+   "at": 80.05,
+   "gain": -15
+  },
+  {
+   "file": "whoosh",
+   "at": 82.58,
+   "gain": -17
+  },
+  {
+   "file": "boom",
+   "at": 83.33,
+   "gain": -10
+  },
+  {
+   "file": "ding",
+   "at": 83.33,
+   "gain": -15
+  },
+  {
+   "file": "ding",
+   "at": 83.88,
+   "gain": -15
+  },
+  {
+   "file": "whoosh",
+   "at": 85.74,
+   "gain": -17
+  },
+  {
+   "file": "whoosh",
+   "at": 91.46,
+   "gain": -17
+  },
+  {
+   "file": "whoosh",
+   "at": 94.34,
+   "gain": -17
+  },
+  {
+   "file": "pop",
+   "at": 94.56,
+   "gain": -17
+  },
+  {
+   "file": "pop",
+   "at": 94.67,
+   "gain": -17
+  },
+  {
+   "file": "pop",
+   "at": 94.78,
+   "gain": -17
+  },
+  {
+   "file": "pop",
+   "at": 94.89,
+   "gain": -17
+  },
+  {
+   "file": "pop",
+   "at": 95.0,
+   "gain": -17
+  },
+  {
+   "file": "pop",
+   "at": 95.11,
+   "gain": -17
+  },
+  {
+   "file": "whoosh",
+   "at": 97.66,
+   "gain": -17
+  },
+  {
+   "file": "click",
+   "at": 98.21,
+   "gain": -12
+  },
+  {
+   "file": "click",
+   "at": 98.49,
+   "gain": -12
+  },
+  {
+   "file": "click",
+   "at": 98.77,
+   "gain": -12
+  },
+  {
+   "file": "whoosh",
+   "at": 105.26,
+   "gain": -17
+  },
+  {
+   "file": "boom",
+   "at": 106.01,
+   "gain": -10
+  },
+  {
+   "file": "whoosh",
+   "at": 111.48,
+   "gain": -17
+  },
+  {
+   "file": "whoosh",
+   "at": 122.84,
+   "gain": -17
+  },
+  {
+   "file": "pop",
+   "at": 123.06,
+   "gain": -17
+  },
+  {
+   "file": "pop",
+   "at": 123.17,
+   "gain": -17
+  },
+  {
+   "file": "whoosh",
+   "at": 125.24,
+   "gain": -17
+  },
+  {
+   "file": "whoosh",
+   "at": 131.26,
+   "gain": -17
+  }
+ ]
+}

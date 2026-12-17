@@ -1,0 +1,40 @@
+<!-- Heavy Acquisition VSL: clean YouTube player (no title bar, share, watch later, "More videos" or YouTube logo).
+     Paste this whole block where the current video embed is. -->
+<div id="ha-vsl" style="position:relative;width:100%;max-width:800px;margin:0 auto;aspect-ratio:16/9;background:#111;border-radius:6px;overflow:hidden;cursor:pointer">
+  <div id="ha-vsl-player" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"></div>
+  <!-- cover: shown before play and whenever paused, so YouTube's own buttons never show -->
+  <div id="ha-vsl-cover" style="position:absolute;inset:0;background:#111 url('https://i.ytimg.com/vi/zrW9onCl4jU/maxresdefault.jpg') center/cover;display:flex;align-items:center;justify-content:center">
+    <div style="display:flex;align-items:center;gap:12px;background:#FFCD11;color:#111;font:900 18px/1 Inter,Arial,sans-serif;letter-spacing:.04em;padding:18px 26px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.5)">
+      <span style="width:0;height:0;border-left:16px solid #111;border-top:10px solid transparent;border-bottom:10px solid transparent"></span>
+      <span id="ha-vsl-label">WATCH (1:56)</span>
+    </div>
+  </div>
+  <!-- thin yellow progress bar -->
+  <div style="position:absolute;left:0;right:0;bottom:0;height:5px;background:rgba(255,255,255,.15)"><div id="ha-vsl-bar" style="height:100%;width:0;background:#FFCD11"></div></div>
+</div>
+<script>
+(function(){
+  var ID = "zrW9onCl4jU", player, ready = false, box = document.getElementById("ha-vsl"),
+      cover = document.getElementById("ha-vsl-cover"), bar = document.getElementById("ha-vsl-bar"), label = document.getElementById("ha-vsl-label");
+  function make(){
+    player = new YT.Player("ha-vsl-player", { host: "https://www.youtube-nocookie.com", videoId: ID,
+      playerVars: { controls: 0, rel: 0, playsinline: 1, iv_load_policy: 3, disablekb: 1, fs: 0, cc_load_policy: 0 },
+      events: {
+        onReady: function(){ ready = true; },
+        onStateChange: function(e){
+          if (e.data === 1) cover.style.display = "none";
+          if (e.data === 2) { label.textContent = "CONTINUE WATCHING"; cover.style.display = "flex"; }
+          if (e.data === 0) { label.textContent = "WATCH AGAIN"; cover.style.display = "flex"; bar.style.width = "100%"; }
+        } } });
+    setInterval(function(){ if (ready && player.getDuration) { var d = player.getDuration(); if (d) bar.style.width = (player.getCurrentTime() / d * 100) + "%"; } }, 250);
+  }
+  if (window.YT && YT.Player) make(); else {
+    var prev = window.onYouTubeIframeAPIReady; window.onYouTubeIframeAPIReady = function(){ if (prev) prev(); make(); };
+    var s = document.createElement("script"); s.src = "https://www.youtube.com/iframe_api"; document.head.appendChild(s);
+  }
+  box.addEventListener("click", function(){
+    if (!ready) return;
+    if (player.getPlayerState() === 1) player.pauseVideo(); else { player.unMute(); player.playVideo(); }
+  });
+})();
+</script>
